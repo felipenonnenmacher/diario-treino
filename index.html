@@ -448,7 +448,7 @@ document.addEventListener("error",e=>{const t=e.target;if((t.tagName==="IMG"||t.
 
 /* ---------- ui primitives ---------- */
 let toastT;
-function toast(msg){const r=$("#toastroot");r.innerHTML=`<div class="toast" role="status">${esc(msg)}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>r.innerHTML="",3200)}
+function toast(msg){const r=$("#toastroot");r.innerHTML=`<div class="toast" role="status">${esc(msg)}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>r.innerHTML="",Math.min(9000,3200+Math.max(0,String(msg).length-60)*45))}
 let sheetCtx=null;
 function openSheet(html,ctx){sheetCtx=ctx||{};$("#sheetroot").innerHTML=`<div class="backdrop" data-act="closeSheetBg"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>`}
 function closeSheet(){const c=sheetCtx;sheetCtx=null;$("#sheetroot").innerHTML="";if(c&&c.onClose)c.onClose()}
@@ -1157,50 +1157,70 @@ async function aiConfigSave(btn){
   if(!key){m.hidden=false;m.className="authmsg";m.textContent="Cole a chave.";return}
   btn.disabled=true;btn.textContent="Testando…";m.hidden=true;
   try{
+    geminiGood=null;
     await gemini("Responda apenas com a palavra OK.",{cfg:{key,model}});
-    await withTimeout(FS.setDoc(FS.doc(fsdb,"config","gemini"),{key,model,atualizadoEm:Date.now()}));
-    toast("IA configurada");closeSheet();
-  }catch(e){m.hidden=false;m.className="authmsg";m.textContent=aiErrMsg(e.code||"upstream");btn.disabled=false;btn.textContent="Testar e salvar"}
+    const used=geminiGood||model;
+    await withTimeout(FS.setDoc(FS.doc(fsdb,"config","gemini"),{key,model:used,atualizadoEm:Date.now()}));
+    toast(used!==model?`IA configurada (usando ${used})`:"IA configurada");closeSheet();
+  }catch(e){m.hidden=false;m.className="authmsg";m.textContent=aiErrMsg(e.code,e);btn.disabled=false;btn.textContent="Testar e salvar"}
 }
 
 /* ---------- Gemini ---------- */
-const GEMINI_DEFAULT_MODEL="gemini-3.5-flash";
+const GEMINI_DEFAULT_MODEL="gemini-3.8-flash";
 const SPARK='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>';
 async function gErr(r){let msg="";try{const j=await r.json();msg=(j.error&&j.error.message)||""}catch(e){}
-  const code=r.status===429?"rate_limited":(r.status===400&&/api key/i.test(msg))||r.status===401||r.status===403?"bad_key":r.status===404?"bad_model":"upstream";return{code,message:msg}}
+  const st=r.status;
+  const code=st===429?"rate_limited":(st===400&&/api key/i.test(msg))||st===401||st===403?"bad_key":st===404||(st===400&&/model/i.test(msg))?"bad_model":st>=500?"overloaded":"upstream";
+  return{code,status:st,message:msg}}
 const partsText=j=>((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");
-async function gemini(prompt,{json=false,onText,signal,cfg}={}){
-  cfg=cfg||S.aiCfg;if(!cfg||!cfg.key)throw{code:"no_key"};
-  const model=encodeURIComponent(cfg.model||GEMINI_DEFAULT_MODEL);
+const GEMINI_FALLBACKS=["gemini-3.8-flash","gemini-3.5-flash-lite","gemini-flash-latest"];
+let geminiGood=null; // model that worked last in this session
+async function geminiOnce(model,prompt,{json,onText,signal,key}){
   const body=JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:json?{responseMimeType:"application/json"}:{}});
-  const headers={"Content-Type":"application/json","x-goog-api-key":cfg.key};
-  const baseUrl="https://generativelanguage.googleapis.com/v1beta/models/"+model;
+  const headers={"Content-Type":"application/json","x-goog-api-key":key};
+  const baseUrl="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model);
   let r;
   try{r=await fetch(baseUrl+(onText?":streamGenerateContent?alt=sse":":generateContent"),{method:"POST",headers,body,signal})}
-  catch(e){if(e&&e.name==="AbortError")throw{code:"cancelled"};throw{code:"network"}}
+  catch(e){if(e&&e.name==="AbortError")throw{code:"cancelled"};throw{code:"network",message:String(e&&e.message||e)}}
   if(!r.ok)throw await gErr(r);
-  let text="";
+  let text="",started=false;
   if(onText){
     const reader=r.body.getReader(),dec=new TextDecoder();let buf="";
     try{for(;;){const{done,value}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
       while((i=buf.indexOf("\n"))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);
-        if(line.startsWith("data:")){try{const t=partsText(JSON.parse(line.slice(5)));if(t){text+=t;onText({text})}}catch(e){}}}}}
-    catch(e){if(e&&e.name==="AbortError")throw{code:"cancelled",text};throw{code:"network",text}}
+        if(line.startsWith("data:")){try{const t=partsText(JSON.parse(line.slice(5)));if(t){text+=t;started=true;onText({text})}}catch(e){}}}}}
+    catch(e){if(e&&e.name==="AbortError")throw{code:"cancelled",text,started};throw{code:"network",text,started,message:String(e&&e.message||e)}}
   }else{const j=await r.json();text=partsText(j);if(!text)throw{code:j.promptFeedback&&j.promptFeedback.blockReason?"refused":"empty"}}
   if(!text)throw{code:"empty"};
   if(json){try{return JSON.parse(text)}catch(e){const m=text.match(/[\[{][\s\S]*[\]}]/);if(m){try{return JSON.parse(m[0])}catch(e2){}}throw{code:"invalid_json"}}}
   return{text};
 }
-function aiErrMsg(code){return({
+async function gemini(prompt,opts={}){
+  const cfg=opts.cfg||S.aiCfg;if(!cfg||!cfg.key)throw{code:"no_key"};
+  const order=[...new Set([geminiGood,cfg.model||GEMINI_DEFAULT_MODEL,...GEMINI_FALLBACKS].filter(Boolean))];
+  let last=null;
+  for(const model of order){
+    try{const res=await geminiOnce(model,prompt,{...opts,key:cfg.key});geminiGood=model;return res}
+    catch(e){
+      last=e;
+      if(e.started||["cancelled","bad_key","refused","no_key"].includes(e.code))throw e; // don't switch models for these
+      console.warn("Gemini",model,"falhou:",e.code,e.status||"",e.message||"");
+      await new Promise(r=>setTimeout(r,600));
+    }
+  }
+  throw last;
+}
+function aiErrMsg(code,e){if(!code&&e&&e.message)return"Erro no app: "+e.message;const det=e&&(e.status||e.message)?` (detalhe: ${e.status?"HTTP "+e.status+" ":""}${String(e.message||"").slice(0,160)})`:"";return(({
   no_key:IS_ADMIN?"Cole a chave do Gemini em Minha conta > Configurar IA.":"A IA ainda não foi configurada pelo administrador.",
   bad_key:"A chave do Gemini não foi aceita. O administrador precisa conferir em Configurar IA.",
-  bad_model:"Esse modelo do Gemini não existe mais. O administrador pode trocar em Configurar IA (ex.: gemini-3.5-flash).",
+  bad_model:"Nenhum modelo do Gemini respondeu. O administrador pode trocar o modelo em Configurar IA (ex.: gemini-3.8-flash).",
   rate_limited:"O limite gratuito do Gemini foi atingido. Tente de novo em alguns minutos.",
   invalid_json:"A resposta veio incompleta. Toque em gerar de novo.",
   refused:"O Gemini não respondeu a esse pedido. Mude o texto e tente de novo.",
   empty:"O Gemini não devolveu resposta. Tente de novo.",
-  network:"Sem conexão com o Gemini. Confira a internet e tente de novo."
-})[code]||"Não foi possível falar com o Gemini agora. Tente de novo."}
+  network:"Sem conexão com o Gemini. Confira a internet e tente de novo.",
+  overloaded:"O Gemini está sobrecarregado agora. Tente de novo em alguns minutos."
+})[code]||"Não foi possível falar com o Gemini agora. Tente de novo.")+(["no_key","cancelled"].includes(code)?"":det)}
 function md(t){
   const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])_(.+?)_(?=[\s).,!?]|$)/g,"$1<i>$2</i>");
   let out="",list=false;const close=()=>{if(list){out+="</ul>";list=false}};
@@ -1284,7 +1304,7 @@ async function aiGenerate(){
   }catch(e){
     if(sheetCtx!==c)return;
     if(e.code==="cancelled"){aiSheetSet(aiFormHtml());return}
-    aiSheetSet(aiFormHtml());toast(aiErrMsg(e.code));
+    aiSheetSet(aiFormHtml());toast(aiErrMsg(e.code,e));
   }
 }
 function aiPreview(){
@@ -1369,7 +1389,7 @@ async function runAnalysis(){
   }catch(e){
     const partial=(S.aiRun&&S.aiRun.text)||e.text||"";S.aiRun=null;
     if(e.code==="cancelled"){if(partial)S.aiAnalysis={text:partial+"\n\n_(análise interrompida)_",at:Date.now()};render();return}
-    render();toast(aiErrMsg(e.code));
+    render();toast(aiErrMsg(e.code,e));
   }
 }
 
