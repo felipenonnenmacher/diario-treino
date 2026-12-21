@@ -554,5 +554,85 @@
  "Rope_Jumping": {
   "women": "Women/Bodyweight/CARDIO/Jump Rope Exercise Women.json",
   "men": "Men/Bodyweight/CARDIO/Jump Rope Exercise Men.json"
+ },
+ "Burpee": {
+  "women": "Women/Bodyweight/CARDIO/Burpee Exercise Women.json",
+  "men": "Men/Bodyweight/CARDIO/Burpee Exercise Men.json"
+ },
+ "Mountain_Climbers": {
+  "women": "Women/Bodyweight/ABS/Mountain Climber Exercise Women.json",
+  "men": "Men/Bodyweight/ABS/Mountain Climber Exercise Men.json"
+ },
+ "Jumping_Jacks": {
+  "women": "Women/Bodyweight/CARDIO/Jumping Jack Exercise Women.json",
+  "men": "Men/Bodyweight/CARDIO/Jumping Jack Exercise Men.json"
+ },
+ "Squat_Jump": {
+  "women": "Women/Bodyweight/CARDIO/Squat Jump Exercise Women.json",
+  "men": "Men/Bodyweight/CARDIO/Squat Jump Exercise Men.json"
+ },
+ "Alternating_Lunge": {
+  "women": "Women/Bodyweight/LEGS/Forward Lunges Alternating Exercise Women.json",
+  "men": "Men/Bodyweight/LEGS/Forward Lunges Alternating Exercise Men.json"
+ },
+ "Reverse_Lunge": {
+  "women": "Women/Bodyweight/LEGS/Left Leg Reverse Lunge Exercise Women.json",
+  "men": "Men/Bodyweight/LEGS/Left Leg Reverse Lunge Exercise Men.json"
+ },
+ "Dead_Bug": {
+  "women": "Women/Bodyweight/ABS/Dead Bug Exercise Women.json",
+  "men": "Men/Bodyweight/ABS/Dead Bug Exercise Men.json"
+ },
+ "Bird_Dog": {
+  "women": "Women/Bodyweight/BACK/Bird Dog Exercise Women.json",
+  "men": "Men/Bodyweight/ABS/Bird Dog Exercise Men.json"
+ },
+ "Flutter_Kicks": {
+  "women": "Women/Bodyweight/ABS/Flutter Kicks Exercise Women.json",
+  "men": "Men/Bodyweight/ABS/Flutter Kicks Exercise Men.json"
+ },
+ "Wall_Sit": {
+  "women": "Women/Bodyweight/LEGS/Wall Sit Exercise Women.json",
+  "men": "Men/Bodyweight/LEGS/Wall Sit Exercise Men.json"
+ },
+ "Pike_Push_Up": {
+  "women": "Women/Bodyweight/ARMS and SHOULDERS/Pike Push Up Exercise Women.json",
+  "men": "Men/Bodyweight/ARMS and SHOULDERS/Pike Push Up Exercise Men.json"
+ },
+ "Diamond_Push_Up": {
+  "women": "Women/Bodyweight/CHEST/Diamond Push Up Exercise Women.json",
+  "men": "Men/Bodyweight/CHEST/Diamond Push Up Exercise Men.json"
+ },
+ "Inverted_Row": {
+  "women": "Women/Bodyweight/BACK/Inverted Row Exercise Women.json",
+  "men": "Men/Bodyweight/BACK/Inverted Row Exercise Men.json"
+ },
+ "Bodyweight_Squat": {
+  "women": "Women/Bodyweight/LEGS/Air Squat Exercise Women.json",
+  "men": "Men/Bodyweight/LEGS/Air Squat Exercise Men.json"
+ },
+ "Bodyweight_Calf_Raise": {
+  "women": "Women/Bodyweight/LEGS/Standing Calf Raise Exercise Women.json",
+  "men": "Men/Bodyweight/LEGS/Calf Raise Exercise Men.json"
+ },
+ "Superman": {
+  "women": "Women/Bodyweight/BACK/Superman Exercise Women.json",
+  "men": "Men/Bodyweight/BACK/Superman Exercise Men.json"
+ },
+ "High_Knees": {
+  "women": "Women/Bodyweight/CARDIO/High Knee Taps Exercise Women.json",
+  "men": "Men/Bodyweight/CARDIO/High Knee Taps Exercise Men.json"
+ },
+ "Plank_Shoulder_Tap": {
+  "women": "Women/Bodyweight/ARMS and SHOULDERS/Plank Shoulder Tap Exercise Women.json",
+  "men": "Men/Bodyweight/ARMS and SHOULDERS/Plank Shoulder Tap Exercise Men.json"
+ },
+ "Pistol_Squat": {
+  "women": "Women/Bodyweight/LEGS/Pistol Squat Exercise Women.json",
+  "men": "Men/Bodyweight/LEGS/Pistol Squat Exercise Men.json"
+ },
+ "Assisted_Pistol_Squat": {
+  "women": "Women/Bodyweight/LEGS/Assisted Pistol Squat Exercise Women.json",
+  "men": "Men/Bodyweight/LEGS/Assisted Pistol Squat Exercise Men.json"
  }
 }
