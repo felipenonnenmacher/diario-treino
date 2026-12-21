@@ -128,7 +128,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;margi
 .thumb{width:52px;height:52px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);flex:none;overflow:hidden;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--muted);position:relative}
 .thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
 .thumb.vthumb,.lthumb.vthumb{background-color:#555;background-repeat:no-repeat}
-.libitem .pic.v{background-color:#555;background-repeat:no-repeat}
+.libitem .pic.v{background-color:#555;background-repeat:no-repeat}.libitem .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .vbadge{position:absolute;right:6px;bottom:6px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:10px;display:grid;place-items:center}
 .media.vmedia video{width:100%;max-height:60vh;aspect-ratio:4/5;object-fit:contain;background:#3a3a3a;display:block}
 .vfetoggle{margin:10px 10px 0}.vfetoggle button{cursor:pointer}.vfetoggle button:disabled{opacity:.45;cursor:default}.vfestage{width:100%;aspect-ratio:4/5;max-height:60vh;background:#fff;display:flex;align-items:center;justify-content:center}.vfestage svg{width:100%!important;height:100%!important;display:block}
@@ -459,7 +459,9 @@ const libImg=id=>"ex/"+encodeURIComponent(id)+".jpg";
 const hasVid=id=>{const L=libById(id);return!!(L&&L.v!=null)};
 const vidSrc=id=>"vid/"+encodeURIComponent(id)+".mp4";
 function posterStyle(id){const v=libById(id).v,c=v%VCOLS,r=Math.floor(v/VCOLS);return`background-image:url('vid/miniaturas.jpg');background-size:${VCOLS*100}% ${VROWS*100}%;background-position:${VCOLS>1?c/(VCOLS-1)*100:0}% ${VROWS>1?r/(VROWS-1)*100:0}%`}
-function libThumb(id){if(hasVid(id))return`<div class="thumb vthumb" style="${posterStyle(id)}" role="img" aria-label="Animação do exercício"></div>`;return`<div class="thumb lib" style="background-image:url('${libImg(id)}')" role="img" aria-label="Foto do exercício"></div>`}
+const hasPoster=id=>{const L=libById(id);return!!(L&&L.v==null&&VFE_MAP&&VFE_MAP[id]&&VFE_MAP[id].women)};
+const posterSrc=id=>"thumbs/"+encodeURIComponent(id)+".jpg";
+function libThumb(id){if(hasVid(id))return`<div class="thumb vthumb" style="${posterStyle(id)}" role="img" aria-label="Animação do exercício"></div>`;if(hasPoster(id))return`<div class="thumb"><img src="${posterSrc(id)}" alt="" loading="lazy"></div>`;return`<div class="thumb lib" style="background-image:url('${libImg(id)}')" role="img" aria-label="Foto do exercício"></div>`}
 function libAnimInner(id){
   const g=S.vfeGender==="men"?"men":"women";
   const ent=VFE_MAP&&VFE_MAP[id];
@@ -594,7 +596,7 @@ function liveThumb(e){
   if(e.mediaId&&e.mediaType==="video")return`<span class="lthumb"><video src="${blob(e.mediaId)}#t=0.1" muted playsinline preload="metadata"></video></span>`;
   if(e.mediaId)return`<span class="lthumb"><img src="${blob(e.mediaId)}" alt=""></span>`;
   if(e.libId&&hasVid(e.libId))return`<span class="lthumb vthumb" style="${posterStyle(e.libId)}"></span>`;
-  if(e.libId&&libById(e.libId))return`<span class="lthumb lib" style="background-image:url('${libImg(e.libId)}')"></span>`;
+  if(e.libId&&hasPoster(e.libId))return`<span class="lthumb"><img src="${posterSrc(e.libId)}" alt=""></span>`;if(e.libId&&libById(e.libId))return`<span class="lthumb lib" style="background-image:url('${libImg(e.libId)}')"></span>`;
   return`<span class="lthumb letter">${esc((e.name||"?").charAt(0).toUpperCase())}</span>`;
 }
 const mmss=s=>`${pad(Math.floor(s/60))}:${pad(s%60)}`;
@@ -733,7 +735,7 @@ function renderLibList(){
   const r=routineById(c.rid);const have=new Set((r?.exercises||[]).map(e=>e.libId).filter(Boolean));
   const q=(c.q||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
   const items=q?LIB.filter(x=>x.n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(q)):LIB.filter(x=>x.g===S.libGroup);
-  $("#libgrid").innerHTML=items.length?items.map(x=>`<button class="libitem" data-act="pickLib" data-id="${esc(x.id)}">${x.v!=null?`<div class="pic v" style="${posterStyle(x.id)}"><span class="vbadge">▶</span></div>`:`<div class="pic" style="background-image:url('${libImg(x.id)}')"></div>`}<span>${esc(x.n)}${q?`<em style="color:var(--muted)">${esc(x.g)}</em>`:""}${have.has(x.id)?"<em>Já está na ficha</em>":""}</span></button>`).join(""):`<div class="muted" style="grid-column:1/-1">Nenhum exercício encontrado. Use o botão abaixo para criar o seu.</div>`;
+  $("#libgrid").innerHTML=items.length?items.map(x=>`<button class="libitem" data-act="pickLib" data-id="${esc(x.id)}">${x.v!=null?`<div class="pic v" style="${posterStyle(x.id)}"><span class="vbadge">▶</span></div>`:hasPoster(x.id)?`<div class="pic v"><img src="${posterSrc(x.id)}" alt="" loading="lazy"><span class="vbadge">▶</span></div>`:`<div class="pic" style="background-image:url('${libImg(x.id)}')"></div>`}<span>${esc(x.n)}${q?`<em style="color:var(--muted)">${esc(x.g)}</em>`:""}${have.has(x.id)?"<em>Já está na ficha</em>":""}</span></button>`).join(""):`<div class="muted" style="grid-column:1/-1">Nenhum exercício encontrado. Use o botão abaixo para criar o seu.</div>`;
 }
 async function uploadMedia(file){
   const c=sheetCtx;if(!c||!assets)return;
