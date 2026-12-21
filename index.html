@@ -281,8 +281,8 @@ tbody tr{cursor:pointer}
 
 /* Tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-.tabs button{border:0;background:none;padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted)}
+.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+.tabs button{border:0;background:none;padding:8px 1px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap}
 .tabs button svg{width:24px;height:24px}
 .tabs button.on{color:var(--accent)}
 
@@ -499,9 +499,10 @@ const ICONS={
   fichas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
   medidas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>',
+  calist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16M9 10l3-2 3 2M12 8v4M9 21l3-7 3 7"/><circle cx="12" cy="8" r="2.2"/></svg>',
   evo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M4 16l5-5 4 3 7-8"/></svg>'
 };
-const TABS=[["hoje","Hoje"],["fichas","Fichas"],["cal","Calendário"],["medidas","Medidas"],["evo","Evolução"]];
+const TABS=[["hoje","Hoje"],["fichas","Fichas"],["calist","Calistenia"],["cal","Calendário"],["medidas","Medidas"],["evo","Evolução"]];
 function renderTabs(){$("#tabs").innerHTML=TABS.map(([k,n])=>`<button data-act="tab" data-k="${k}" class="${S.tab===k?"on":""}" aria-current="${S.tab===k?"page":"false"}">${ICONS[k]}${n}</button>`).join("")}
 
 let pendingRender=false;
@@ -516,7 +517,7 @@ function render(){
   const d=new Date();
   $("#topdate").textContent=`${DIASL[d.getDay()]}, ${d.getDate()} ${MESES[d.getMonth()].slice(0,3)}`;
   renderTabs();
-  const v={hoje:viewHoje,fichas:viewFichas,cal:viewCal,medidas:viewMedidas,evo:viewEvo}[S.tab]||viewHoje;
+  const v={hoje:viewHoje,fichas:viewFichas,calist:viewCalistenia,cal:viewCal,medidas:viewMedidas,evo:viewEvo}[S.tab]||viewHoje;
   let html="";
   $("#view").innerHTML=html+v();
   document.body.classList.toggle("is-live",!!(S.live&&S.tab==="hoje"));
@@ -665,6 +666,43 @@ async function finishWorkout(){
 }
 
 /* ---------- FICHAS ---------- */
+/* ---------- CALISTENIA ---------- */
+const CAL_IDS=["Pushups","Pullups","Chin-Up","Dips_-_Chest_Version","Dips_-_Triceps_Version","Bench_Dips","Crunches","Reverse_Crunch","Sit-Up","Oblique_Crunches_-_On_The_Floor","Plank","Side_Bridge","Hanging_Leg_Raise","Flat_Bench_Lying_Leg_Raise","Russian_Twist","Barbell_Ab_Rollout","ek_0109","ek_0292","Glute_Kickback"];
+const CAL_SKILLS=[
+  {nome:"Barra — pull-up",passos:[["Pendurar na barra",null],["Escapular (scap pull)",null],["Negativa — descer devagar","Pullups"],["Assistida (elástico ou pés no chão)","Pullups"],["Pull-up completa","Pullups"],["Pegada neutra (chin-up)","Chin-Up"]]},
+  {nome:"Flexão de braço",passos:[["Na parede",null],["Inclinada (mãos no banco)","Pushups"],["De joelhos","Pushups"],["Completa","Pushups"],["Declinada (pés elevados)","Pushups"]]},
+  {nome:"Mergulho (dip)",passos:[["Apoio no banco, joelhos dobrados","Bench_Dips"],["Banco, pernas estendidas","Bench_Dips"],["Paralelas","Dips_-_Triceps_Version"]]},
+  {nome:"Agachamento",passos:[["Sentar e levantar (cadeira)",null],["Livre","Barbell_Squat"],["Unilateral assistido",null],["Pistol (unilateral completa)",null]]},
+  {nome:"Core e prancha",passos:[["Prancha de joelhos","Plank"],["Prancha completa","Plank"],["Prancha lateral","Side_Bridge"],["Elevação de pernas deitado","Flat_Bench_Lying_Leg_Raise"],["Elevação suspenso","Hanging_Leg_Raise"]]},
+  {nome:"Glúteo 4 apoios",passos:[["Ponte de glúteo","ek_0109"],["Coice de glúteo","Glute_Kickback"]]}
+];
+function libPic(x){
+  if(x.v!=null)return`<div class="pic v" style="${posterStyle(x.id)}"><span class="vbadge">▶</span></div>`;
+  if(hasPoster(x.id))return`<div class="pic v"><img src="${posterSrc(x.id)}" alt="" loading="lazy"><span class="vbadge">▶</span></div>`;
+  return`<div class="pic" style="background-image:url('${libImg(x.id)}')"></div>`;
+}
+function calRoutineCard(r){
+  return`<section class="rcard" style="--plate:${plateVar(r.color)}">
+    <div class="rhead"><span class="plate"></span><div class="grow"><h3>${esc(r.name)}</h3><span class="chip">Calistenia</span></div>
+      <div class="days">${DIAS.map((d,i)=>`<span class="${(r.days||[]).includes(i)?"on":""}">${d}</span>`).join("")}</div></div>
+    ${(r.exercises||[]).map(e=>`<button class="exrow" data-act="editEx" data-r="${r.id}" data-x="${e.id}">${thumb(e)}<span class="grow"><span class="t">${esc(e.name)}</span><br><span class="s num">${esc(e.sets||"–")} × ${esc(e.reps||"–")}${e.load!=null&&e.load!==""?` · ${fmt(num(e.load))} kg`:""}${e.group?` · ${esc(e.group)}`:""}</span></span><span class="muted">›</span></button>`).join("")||`<div class="exrow muted">Sem exercícios ainda.</div>`}
+    <div class="rfoot"><button class="btn sm primary" data-act="newEx" data-r="${r.id}">+ Exercício</button><button class="btn sm" data-act="editRoutine" data-r="${r.id}">Editar treino</button><span class="grow"></span><button class="btn sm danger" data-act="quickDelRoutine" data-r="${r.id}" aria-label="Excluir treino"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button><button class="btn sm ghost" data-act="start" data-id="${r.id}">Iniciar ›</button></div>
+  </section>`;
+}
+function viewCalistenia(){
+  if(S.mode==="loading")return`<div class="empty">Carregando…</div>`;
+  const list=S.routines.filter(r=>r.tipo==="calistenia");
+  const lib=LIB.filter(x=>CAL_IDS.includes(x.id));
+  return`<h2 class="sec">Calistenia <small>peso corporal</small></h2>
+  <p class="muted" style="margin:0">Treinos só com o peso do corpo. Monte suas fichas, siga as progressões para evoluir cada movimento e toque num exercício para ver a animação.</p>
+  <h2 class="sec">Meus treinos <small>${list.length}</small></h2>
+  ${list.length?list.map(calRoutineCard).join(""):`<div class="empty"><b>Nenhum treino de calistenia ainda</b><span>Crie o primeiro: empurrar, puxar, pernas e core.</span></div>`}
+  <button class="btn primary block" data-act="newRoutineCal">+ Novo treino de calistenia</button>
+  <h2 class="sec">Progressões <small>do fácil ao avançado</small></h2>
+  ${CAL_SKILLS.map(s=>`<section class="rcard" style="padding:14px"><h3 style="margin:0 0 8px">${esc(s.nome)}</h3>${s.passos.map((p,i)=>`<button class="exrow" data-act="calStep" data-lib="${p[1]||""}" data-nome="${esc(p[0])}"><span class="chip">${i+1}</span><span class="grow"><span class="t">${esc(p[0])}</span></span><span class="muted">›</span></button>`).join("")}</section>`).join("")}
+  <h2 class="sec">Biblioteca calistenia <small>${lib.length} exercícios</small></h2>
+  <div class="libgrid">${lib.map(x=>`<button class="libitem" data-act="calLib" data-id="${esc(x.id)}">${libPic(x)}<span>${esc(x.n)}</span></button>`).join("")}</div>`;
+}
 function viewFichas(){
   if(S.mode==="loading")return`<div class="empty">Carregando fichas…</div>`;
   if(!S.routines.length)return aiBanner()+`<div class="empty"><b>Nenhuma ficha ainda</b><span>Crie o Treino A, B, C… e marque os dias da semana de cada um.</span><button class="btn primary" data-act="newRoutine">Nova ficha</button></div>`;
@@ -677,22 +715,22 @@ function viewFichas(){
   </section>`).join("")}
   <button class="btn block" data-act="newRoutine">+ Nova ficha</button>`;
 }
-function routineSheet(r){
-  const isNew=!r;r=r||{name:"",days:[],color:PLATES[S.routines.length%PLATES.length].k};
-  openSheet(`<h2>${isNew?"Nova ficha":"Editar ficha"}</h2>
-    <div class="field"><label for="rf-name">Nome</label><input id="rf-name" value="${esc(r.name)}" placeholder="Ex.: Treino A · Peito e tríceps" maxlength="60"></div>
+function routineSheet(r,preset){
+  const isNew=!r;r=r||{name:"",days:[],color:PLATES[S.routines.length%PLATES.length].k,tipo:(preset&&preset.tipo)||""};
+  openSheet(`<h2>${isNew?(r.tipo==="calistenia"?"Novo treino de calistenia":"Nova ficha"):"Editar ficha"}</h2>
+    <div class="field"><label for="rf-name">Nome</label><input id="rf-name" value="${esc(r.name)}" placeholder="${r.tipo==="calistenia"?"Ex.: Calistenia · Empurrar (flexão + dip)":"Ex.: Treino A · Peito e tríceps"}" maxlength="60"></div>
     <div class="field"><label>Dias da semana</label><div class="daypick" id="rf-days">${DIAS.map((d,i)=>`<button type="button" data-act="toggleDay" data-d="${i}" class="${(r.days||[]).includes(i)?"on":""}" aria-pressed="${(r.days||[]).includes(i)}" aria-label="${DIASL[i]}">${d}</button>`).join("")}</div></div>
     <div class="field"><label>Cor (anilha)</label><div class="platepick">${PLATES.map(p=>`<button type="button" data-act="pickPlate" data-k="${p.k}" class="${r.color===p.k?"on":""}" style="--plate:var(--p-${p.k})" aria-label="${p.n}"></button>`).join("")}</div></div>
     <button class="btn primary big block" data-act="saveRoutine">Salvar ficha</button>
     ${isNew?"":`<button class="btn danger block" data-act="deleteRoutine">Excluir ficha</button>`}
-    <button class="btn ghost block" data-act="closeSheet">Cancelar</button>`,{kind:"routine",id:r.id,days:[...(r.days||[])],color:r.color});
+    <button class="btn ghost block" data-act="closeSheet">Cancelar</button>`,{kind:"routine",id:r.id,days:[...(r.days||[])],color:r.color,tipo:r.tipo||""});
 }
 async function saveRoutine(){
   const c=sheetCtx;const name=$("#rf-name").value.trim();
   if(!name){toast("Dê um nome para a ficha.");$("#rf-name").focus();return}
   const id=c.id||uid();
   const base=c.id?routineById(c.id):{exercises:[],order:(S.routines.reduce((m,r)=>Math.max(m,r.order||0),0)+1)};
-  const doc={...base,name,days:c.days.sort(),color:c.color,exemplo:false};delete doc.id;
+  const doc={...base,name,days:c.days.sort(),color:c.color,tipo:c.tipo||base.tipo||"",exemplo:false};delete doc.id;
   if(await dbWrite(()=>db.collection("routines").doc(id).set(doc),"Ficha salva")){closeSheet();if(!c.id){S.pendingRoutine=id;pickSheet(id)}}
 }
 function exSheet(rid,ex,pre){
@@ -718,24 +756,24 @@ function exSheet(rid,ex,pre){
     {kind:"ex",rid,exId:ex.id,libId:ex.libId||null,mediaId:ex.mediaId||null,mediaType:ex.mediaType||null,origMedia:ex.mediaId||null,uploaded:[],
      onClose(){/* discard uploads that were never saved */ const keep=this.saved?this.mediaId:null; this.uploaded.filter(id=>id!==keep).forEach(id=>{try{assets&&assets.delete(id)}catch(e){}})}});
 }
-function pickSheet(rid){
+function pickSheet(rid,cal){
   const r=routineById(rid);
-  const groups=[...new Set(LIB.map(x=>x.g))];
+  const isCal=cal!==undefined?cal:(r?.tipo==="calistenia");const groups=[...new Set((isCal?LIB.filter(x=>CAL_IDS.includes(x.id)):LIB).map(x=>x.g))];
   if(!S.libGroup||!groups.includes(S.libGroup)){const lastG=(r?.exercises||[]).map(e=>e.group).filter(g=>groups.includes(g)).pop();S.libGroup=lastG||groups[0]}
   openSheet(`<h2>Adicionar exercício</h2>
     <div class="field"><label for="lib-q">Buscar</label><input id="lib-q" type="search" placeholder="Ex.: supino, rosca, agachamento" autocomplete="off"></div>
     <div class="groups" role="tablist">${groups.map(g=>`<button type="button" data-act="pickGroup" data-g="${esc(g)}" class="${g===S.libGroup?"on":""}">${esc(g)}</button>`).join("")}</div>
     <div class="libgrid" id="libgrid"></div>
     <button class="btn block" data-act="pickCustom">Não achei: criar exercício próprio</button>
-    <p class="muted" style="margin:0;font-size:12px">Animações: VectorFit Exercises (licenciadas). Ilustrações: Everkinetic (CC BY-SA 4.0) e Free Exercise DB (domínio público).</p><button class="btn ghost block" data-act="closeSheet">Fechar</button>`,{kind:"pick",rid,q:""});
+    <p class="muted" style="margin:0;font-size:12px">Animações: VectorFit Exercises (licenciadas). Ilustrações: Everkinetic (CC BY-SA 4.0) e Free Exercise DB (domínio público).</p><button class="btn ghost block" data-act="closeSheet">Fechar</button>`,{kind:"pick",rid,q:"",cal:isCal});
   renderLibList();
 }
 function renderLibList(){
   const c=sheetCtx;if(!c||c.kind!=="pick")return;
   const r=routineById(c.rid);const have=new Set((r?.exercises||[]).map(e=>e.libId).filter(Boolean));
   const q=(c.q||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-  const items=q?LIB.filter(x=>x.n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(q)):LIB.filter(x=>x.g===S.libGroup);
-  $("#libgrid").innerHTML=items.length?items.map(x=>`<button class="libitem" data-act="pickLib" data-id="${esc(x.id)}">${x.v!=null?`<div class="pic v" style="${posterStyle(x.id)}"><span class="vbadge">▶</span></div>`:hasPoster(x.id)?`<div class="pic v"><img src="${posterSrc(x.id)}" alt="" loading="lazy"><span class="vbadge">▶</span></div>`:`<div class="pic" style="background-image:url('${libImg(x.id)}')"></div>`}<span>${esc(x.n)}${q?`<em style="color:var(--muted)">${esc(x.g)}</em>`:""}${have.has(x.id)?"<em>Já está na ficha</em>":""}</span></button>`).join(""):`<div class="muted" style="grid-column:1/-1">Nenhum exercício encontrado. Use o botão abaixo para criar o seu.</div>`;
+  const baseL=c.cal?LIB.filter(x=>CAL_IDS.includes(x.id)):LIB;const items=q?baseL.filter(x=>x.n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(q)):baseL.filter(x=>x.g===S.libGroup);
+  $("#libgrid").innerHTML=items.length?items.map(x=>`<button class="libitem" data-act="pickLib" data-id="${esc(x.id)}">${libPic(x)}<span>${esc(x.n)}${q?`<em style="color:var(--muted)">${esc(x.g)}</em>`:""}${have.has(x.id)?"<em>Já está na ficha</em>":""}</span></button>`).join(""):`<div class="muted" style="grid-column:1/-1">Nenhum exercício encontrado. Use o botão abaixo para criar o seu.</div>`;
 }
 async function uploadMedia(file){
   const c=sheetCtx;if(!c||!assets)return;
@@ -917,6 +955,9 @@ document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.
 /* ---------- events ---------- */
 const A={
   tab(b){S.tab=b.dataset.k;LS.set("treino-tab",S.tab);render();window.scrollTo(0,0)},
+  newRoutineCal(){routineSheet(null,{tipo:"calistenia"})},
+  calLib(b){const L=libById(b.dataset.id);if(!L)return;openSheet(`<h2>${esc(L.n)}</h2>${mediaBig(null,null,L.id)}<p class="muted" style="margin:0">${esc(L.g)} · peso corporal</p><button class="btn ghost block" data-act="closeSheet">Fechar</button>`,{kind:"calLib"})},
+  calStep(b){const id=b.dataset.lib;if(id&&libById(id)){const L=libById(id);openSheet(`<h2>${esc(b.dataset.nome)}</h2>${mediaBig(null,null,id)}<p class="muted" style="margin:0">${esc(L.n)}</p><button class="btn ghost block" data-act="closeSheet">Fechar</button>`,{kind:"calLib"})}else toast("Sem animação para esta etapa ainda — use os exercícios da biblioteca abaixo.")},
   vfeGender(b){S.vfeGender=b.dataset.g==="men"?"men":"women";LS.set("treino-vfe-genero",S.vfeGender);const c=b.closest("[data-vfemount]");if(c){c.innerHTML=libAnimInner(c.dataset.vfemount);mountVFE(c)}else render()},
   localEnter(){enterLocal()},
   start(b){if(S.live&&S.live.routineId!==b.dataset.id){S.tab="hoje";render();toast("Finalize ou descarte o treino em andamento primeiro.");return}if(S.live){S.tab="hoje";render();return}startWorkout(b.dataset.id)},

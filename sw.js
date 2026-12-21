@@ -1,5 +1,5 @@
 // Guarda as ilustrações dos exercícios no celular para abrirem rápido e sem internet.
-const CACHE = "treino-v5";
+const CACHE = "treino-v6";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
