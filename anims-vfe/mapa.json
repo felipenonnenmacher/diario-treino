@@ -1,0 +1,558 @@
+{
+ "Barbell_Bench_Press_-_Medium_Grip": {
+  "women": "Women/Barbell/CHEST/Barbell Bench Press Exercise Women.json",
+  "men": "Men/Barbell/CHEST/Barbell Bench Press (front view) Exercise Men.json"
+ },
+ "Barbell_Incline_Bench_Press_-_Medium_Grip": {
+  "women": "Women/Barbell/CHEST/Barbell Incline Bench Press Exercise Women.json",
+  "men": "Men/Barbell/CHEST/Barbell Incline Bench Press Exercise Men.json"
+ },
+ "Decline_Barbell_Bench_Press": {
+  "women": "Women/Barbell/CHEST/Barbell Decline Bench Press Exercise Women.json",
+  "men": "Men/Barbell/CHEST/Barbell Decline Bench Press Exercise Men.json"
+ },
+ "Dumbbell_Bench_Press": {
+  "women": "Women/Dumbbell/CHEST/Dumbbell Bench Press Exercise Women.json",
+  "men": "Men/Dumbbell/CHEST/Dumbbell Bench Press Exercise Men.json"
+ },
+ "Incline_Dumbbell_Press": {
+  "women": "Women/Dumbbell/CHEST/Dumbbell Incline Bench Press Exercise Women.json",
+  "men": "Men/Dumbbell/CHEST/Dumbbell Incline Bench Press Exercise Men.json"
+ },
+ "Decline_Dumbbell_Bench_Press": {
+  "women": "Women/Dumbbell/CHEST/Dumbbell Decline Bench Press Exercise Women.json",
+  "men": "Men/Dumbbell/CHEST/Dumbbell Decline Bench Press Exercise Men.json"
+ },
+ "Machine_Bench_Press": {
+  "women": "Women/Machines/CHEST/Lever Chest Press Exercise Women.json",
+  "men": "Men/Machines/CHEST/Lever Chest Press Exercise Men.json"
+ },
+ "Smith_Machine_Bench_Press": {
+  "women": "Women/Machines/CHEST/Smith Bench Press Exercise Women.json",
+  "men": "Men/Machines/CHEST/Smith Bench Press Exercise Men.json"
+ },
+ "Dumbbell_Flyes": {
+  "women": "Women/Dumbbell/CHEST/Dumbbell Bench Fly Exercise Women.json",
+  "men": "Men/Dumbbell/CHEST/Dumbbell Chest Fly Exercise Men.json"
+ },
+ "Incline_Dumbbell_Flyes": {
+  "women": "Women/Dumbbell/CHEST/Dumbbell Bench Fly Exercise Women.json",
+  "men": "Men/Dumbbell/CHEST/Dumbbell Incline Fly Exercise Men.json"
+ },
+ "Butterfly": {
+  "women": "Women/Machines/CHEST/Lever Pec Deck Exercise Women.json",
+  "men": "Men/Machines/CHEST/Lever Pec Deck Exercise Men.json"
+ },
+ "Cable_Crossover": {
+  "women": "Women/Cable Machine/CHEST/Cable High Crossover Exercise Women.json",
+  "men": "Men/Cable Machine/ABS/Cable Standing Crunch Exercise Men.json"
+ },
+ "Low_Cable_Crossover": {
+  "women": "Women/Cable Machine/CHEST/Cable Low Crossover Exercise Women.json",
+  "men": "Men/Cable Machine/CHEST/Cable Low Chest Fly Exercise Men.json"
+ },
+ "Straight-Arm_Dumbbell_Pullover": {
+  "women": "Women/Dumbbell/CHEST/Dumbbell Bench Pullover Exercise Women.json",
+  "men": "Men/Cable Machine/BACK/Cable Standing Straight Arm Pullover Exercise Men.json"
+ },
+ "Pushups": {
+  "women": "Women/Bodyweight/CHEST/Push Up Exercise Women.json",
+  "men": "Men/Bodyweight/CHEST/Push Up Exercise Men.json"
+ },
+ "Dips_-_Chest_Version": {
+  "women": "Women/Bodyweight/CHEST/Chest Dip Exercise Women.json",
+  "men": "Men/Bodyweight/CHEST/Chest Dip Exercise Men.json"
+ },
+ "ek_0057": {
+  "women": "Women/Cable Machine/CHEST/Cable Bench Fly Exercise Women.json",
+  "men": "Men/Cable Machine/CHEST/Cable Bench Fly Exercise Men.json"
+ },
+ "Wide-Grip_Lat_Pulldown": {
+  "women": "Women/Cable Machine/BACK/Cable Wide Grip Pulldown Exercise Women.json",
+  "men": "Men/Cable Machine/BACK/Cable Wide Grip Pulldown Exercise Men.json"
+ },
+ "Close-Grip_Front_Lat_Pulldown": {
+  "women": "Women/Cable Machine/BACK/Cable Close Grip Pulldown Exercise Women.json",
+  "men": "Men/Cable Machine/BACK/Cable Close Grip Pulldown Exercise Men.json"
+ },
+ "Underhand_Cable_Pulldowns": {
+  "women": "Women/Cable Machine/BACK/Cable Close Reverse Grip Pulldown Exercise Women.json",
+  "men": "Men/Cable Machine/BACK/Cable Close Reverse Grip Pulldown Exercise Men.json"
+ },
+ "V-Bar_Pulldown": {
+  "women": "Women/Cable Machine/BACK/Cable Close Grip Pulldown Exercise Women.json",
+  "men": "Men/Cable Machine/BACK/Cable Close Grip Pulldown Exercise Men.json"
+ },
+ "Pullups": {
+  "women": "Women/Bodyweight/BACK/Regular Grip Pull Up Exercise Women.json",
+  "men": "Men/Bodyweight/BACK/Regular Grip Pull Up Exercise Men.json"
+ },
+ "Chin-Up": {
+  "women": null,
+  "men": "Men/Barbell/BACK/Weighted Chin Up Exercise Men.json"
+ },
+ "Straight-Arm_Pulldown": {
+  "women": null,
+  "men": "Men/Cable Machine/BACK/Cable Standing Straight Arm Pullover Exercise Men.json"
+ },
+ "Bent_Over_Barbell_Row": {
+  "women": "Women/Barbell/BACK/Barbell Bent Over Row Exercise Women.json",
+  "men": "Men/Barbell/BACK/Barbell Bent Over Row (front view) Exercise Men.json"
+ },
+ "Reverse_Grip_Bent-Over_Rows": {
+  "women": "Women/Barbell/BACK/Barbell Reverse Grip Bent Over Row Exercise Women.json",
+  "men": "Men/Barbell/BACK/Barbell Reverse Grip Bent Over Row Exercise Men.json"
+ },
+ "Bent_Over_Two-Dumbbell_Row": {
+  "women": "Women/Dumbbell/BACK/Dumbbell Bent Over Row Exercise Women.json",
+  "men": "Men/Dumbbell/BACK/Dumbbell Bent Over Row Exercise Men.json"
+ },
+ "One-Arm_Dumbbell_Row": {
+  "women": "Women/Dumbbell/BACK/Dumbbell Bench One Arm Row Exercise Women.json",
+  "men": "Men/Dumbbell/BACK/Dumbbell Bench One Arm Row Exercise Men.json"
+ },
+ "Seated_Cable_Rows": {
+  "women": "Women/Cable Machine/BACK/Cable Seated Row Exercise Women.json",
+  "men": "Men/Cable Machine/BACK/Cable Seated Row Exercise Men.json"
+ },
+ "T-Bar_Row_with_Handle": {
+  "women": "Women/Machines/BACK/Lever Lying T-Bar Row Exercise Women.json",
+  "men": "Men/Machines/BACK/Lever T-Bar Row Exercise Men.json"
+ },
+ "Leverage_High_Row": {
+  "women": "Women/Machines/BACK/Lever High Row Exercise Women.json",
+  "men": "Men/Machines/BACK/Lever High Row Exercise Men.json"
+ },
+ "Barbell_Deadlift": {
+  "women": "Women/Barbell/LEGS/Barbell Deadlift Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Deadlift Exercise Men.json"
+ },
+ "Hyperextensions_Back_Extensions": {
+  "women": "Women/Machines/BACK/Lever Back Extension Exercise Women.json",
+  "men": "Men/Bodyweight/BACK/Back Extension Exercise Men.json"
+ },
+ "ek_0107": {
+  "women": null,
+  "men": "Men/Dumbbell/LEGS/Dumbbell Deadlift Exercise Men.json"
+ },
+ "Dumbbell_Shoulder_Press": {
+  "women": "Women/Dumbbell/SHOULDERS/Dumbbell Seated Shoulders Press Exercise Women.json",
+  "men": "Men/Dumbbell/SHOULDERS/Dumbbell Seated Shoulders Press Exercise Men.json"
+ },
+ "Barbell_Shoulder_Press": {
+  "women": "Women/Barbell/SHOULDERS/Barbell Seated Shoulders Press Exercise Women.json",
+  "men": "Men/Barbell/SHOULDERS/Barbell Seated Shoulders Press Exercise Men.json"
+ },
+ "Machine_Shoulder_Military_Press": {
+  "women": "Women/Machines/ARMS and SHOULDERS/Lever Seated Shoulders Press Exercise Women.json",
+  "men": "Men/Cable Machine/SHOULDERS/Cable Seated Shoulders Press Exercise Men.json"
+ },
+ "Arnold_Dumbbell_Press": {
+  "women": null,
+  "men": null
+ },
+ "Standing_Military_Press": {
+  "women": "Women/Barbell/SHOULDERS/Barbell Standing Shoulders Press Exercise Women.json",
+  "men": "Men/Barbell/SHOULDERS/Barbell Standing Shoulders Press Exercise Men.json"
+ },
+ "Side_Lateral_Raise": {
+  "women": "Women/Dumbbell/SHOULDERS/Dumbbell Standing Lateral Raise Exercise Women.json",
+  "men": "Men/Dumbbell/SHOULDERS/Dumbbell Standing Lateral Raise Exercise Men.json"
+ },
+ "Cable_Seated_Lateral_Raise": {
+  "women": "Women/Cable Machine/SHOULDERS/Cable Standing Lateral Raise Exercise Women.json",
+  "men": "Men/Cable Machine/SHOULDERS/Cable Lateral Raise Exercise Men.json"
+ },
+ "Front_Dumbbell_Raise": {
+  "women": "Women/Dumbbell/SHOULDERS/Dumbbell Seated Shoulders Front Raise Exercise Women.json",
+  "men": "Men/Dumbbell/SHOULDERS/Dumbbell Seated Front Raise Exercise Men.json"
+ },
+ "Reverse_Machine_Flyes": {
+  "women": "Women/Cable Machine/SHOULDERS/Cable Bent-Over Reverse Fly Exercise Women.json",
+  "men": "Men/Cable Machine/SHOULDERS/Cable Bench Lying Reverse Fly Exercise Men.json"
+ },
+ "Seated_Bent-Over_Rear_Delt_Raise": {
+  "women": "Women/Dumbbell/BACK/Dumbbell Seated Reverse Fly Exercise Women.json",
+  "men": "Men/Dumbbell/BACK/Dumbbell Seated Reverse Fly Exercise Men.json"
+ },
+ "Face_Pull": {
+  "women": "Women/Cable Machine/SHOULDERS/Cable Standing Face Pull Exercise Women.json",
+  "men": "Men/Cable Machine/SHOULDERS/Cable Standing Face Pull Exercise Men.json"
+ },
+ "Upright_Barbell_Row": {
+  "women": "Women/Barbell/SHOULDERS/Barbell Upright Row Exercise Women.json",
+  "men": "Men/Barbell/SHOULDERS/Barbell Upright Row Exercise Men.json"
+ },
+ "Barbell_Shrug": {
+  "women": "Women/Barbell/BACK/Barbell Standing Shrug Exercise Women.json",
+  "men": "Men/Barbell/BACK/Barbell Shrug Exercise Men.json"
+ },
+ "Dumbbell_Shrug": {
+  "women": "Women/Dumbbell/BACK/Dumbbell Standing Shrug Exercise Women.json",
+  "men": "Men/Dumbbell/BACK/Dumbbell Shrug Exercise Men.json"
+ },
+ "ek_0031": {
+  "women": null,
+  "men": null
+ },
+ "ek_0038": {
+  "women": null,
+  "men": null
+ },
+ "ek_0017": {
+  "women": "Women/Cable Machine/SHOULDERS/Cable One Arm Bent-Over Reverse Fly Exercise Women.json",
+  "men": "Men/Cable Machine/SHOULDERS/Cable Bent Over One Arm Reverse Fly Exercise Men.json"
+ },
+ "Barbell_Curl": {
+  "women": "Women/Barbell/ARMS/Barbell Bicep Curl Exercise Women.json",
+  "men": "Men/Barbell/ARMS/Barbell Bicep Curl Exercise Men.json"
+ },
+ "EZ-Bar_Curl": {
+  "women": null,
+  "men": null
+ },
+ "Dumbbell_Alternate_Bicep_Curl": {
+  "women": "Women/Dumbbell/ARMS/Dumbbell Bicep Curl Alternating Exercise Women.json",
+  "men": "Men/Dumbbell/ARMS/Dumbbell Bicep Curl Alternating Exercise Men.json"
+ },
+ "Hammer_Curls": {
+  "women": "Women/Dumbbell/ARMS/Dumbbell Hammer Curl Exercise Women.json",
+  "men": "Men/Dumbbell/ARMS/Dumbbell Hammer Curl Exercise Men.json"
+ },
+ "Incline_Dumbbell_Curl": {
+  "women": "Women/Dumbbell/ARMS/Dumbbell Incline Bicep Curl Exercise Women.json",
+  "men": "Men/Dumbbell/ARMS/Dumbbell Incline Bicep Curl Exercise Men.json"
+ },
+ "Concentration_Curls": {
+  "women": null,
+  "men": "Men/Cable Machine/ARMS/Cable Concentration Curl Exercise Men.json"
+ },
+ "Preacher_Curl": {
+  "women": "Women/Barbell/ARMS/Barbell Preacher Bicep Curl Exercise Women.json",
+  "men": "Men/Barbell/ARMS/Barbell Preacher Curl Exercise Men.json"
+ },
+ "One_Arm_Dumbbell_Preacher_Curl": {
+  "women": "Women/Dumbbell/ARMS/Dumbbell Standing One Arm Preacher Curl Exercise Women.json",
+  "men": "Men/Dumbbell/ARMS/Dumbbell Seated One Arm Preacher Curl Exercise Men.json"
+ },
+ "Machine_Preacher_Curls": {
+  "women": "Women/Machines/ARMS and SHOULDERS/Lever Preacher Curl Exercise Women.json",
+  "men": "Men/Machines/ARMS and SHOULDERS/Lever Preacher Curl Exercise Men.json"
+ },
+ "Standing_Biceps_Cable_Curl": {
+  "women": "Women/Cable Machine/ARMS/Cable Bicep Curl Exercise Women.json",
+  "men": "Men/Cable Machine/ARMS/Cable Bicep Curl Exercise Men.json"
+ },
+ "Cable_Hammer_Curls_-_Rope_Attachment": {
+  "women": "Women/Cable Machine/ARMS/Cable Hammer Rope Curl Exercise Women.json",
+  "men": "Men/Cable Machine/ARMS/Cable Rope Hammer Curl Exercise Men.json"
+ },
+ "Spider_Curl": {
+  "women": "Women/Barbell/ARMS/Barbell Spider Bicep Curl Exercise Women.json",
+  "men": "Men/Barbell/ARMS/Barbell Spider Curl Exercise Men.json"
+ },
+ "Triceps_Pushdown": {
+  "women": "Women/Cable Machine/ARMS/Cable Tricep Pushdown Exercise Women.json",
+  "men": "Men/Cable Machine/ARMS/Cable Tricep Pushdown Exercise Men.json"
+ },
+ "Triceps_Pushdown_-_Rope_Attachment": {
+  "women": "Women/Cable Machine/ARMS/Cable Rope Tricep Pushdown Exercise Women.json",
+  "men": "Men/Cable Machine/ARMS/Cable Rope Tricep Pushdown Exercise Men.json"
+ },
+ "Reverse_Grip_Triceps_Pushdown": {
+  "women": "Women/Cable Machine/ARMS/Cable Reverse Grip Tricep Pushdown Exercise Women.json",
+  "men": "Men/Cable Machine/ARMS/Cable Reverse Grip Tricep Pushdown Exercise Men.json"
+ },
+ "Triceps_Overhead_Extension_with_Rope": {
+  "women": "Women/Cable Machine/ARMS/Cable Seated Overhead Rope Tricep Extension Exercise Women.json",
+  "men": "Men/Cable Machine/ARMS/Cable Seated Overhead Rope Triceps Extension Exercise Men.json"
+ },
+ "Standing_Dumbbell_Triceps_Extension": {
+  "women": "Women/Dumbbell/ARMS/Dumbbell Standing Tricep Extension Exercise Women.json",
+  "men": "Men/Dumbbell/ARMS/Dumbbell Standing Overhead Triceps Extension Exercise Men.json"
+ },
+ "EZ-Bar_Skullcrusher": {
+  "women": null,
+  "men": null
+ },
+ "Lying_Dumbbell_Tricep_Extension": {
+  "women": "Women/Dumbbell/ARMS/Dumbbell Lying Tricep Extension Exercise Women.json",
+  "men": "Men/Dumbbell/ARMS/Dumbbell Lying Triceps Extension Exercise Men.json"
+ },
+ "Tricep_Dumbbell_Kickback": {
+  "women": "Women/Dumbbell/ARMS/Dumbbell Tricep Kickback Exercise Women.json",
+  "men": "Men/Dumbbell/ARMS/Dumbbell Triceps Kickback Exercise Men.json"
+ },
+ "Cable_One_Arm_Tricep_Extension": {
+  "women": "Women/Cable Machine/ARMS/Cable One Arm Tricep Pushdown Exercise Women.json",
+  "men": "Men/Cable Machine/ARMS/Cable One Arm Tricep Pushdown Exercise Men.json"
+ },
+ "Bench_Dips": {
+  "women": "Women/Bodyweight/ARMS and SHOULDERS/Bench Dip Exercise Women.json",
+  "men": "Men/Bodyweight/ARMS and SHOULDERS/Bench Dip Exercise Men.json"
+ },
+ "Dips_-_Triceps_Version": {
+  "women": "Women/Bodyweight/CHEST/Chest Dip Exercise Women.json",
+  "men": "Men/Bodyweight/CHEST/Chest Dip Exercise Men.json"
+ },
+ "Dip_Machine": {
+  "women": "Women/Machines/CHEST/Assisted Chest Dip Exercise Women.json",
+  "men": "Men/Machines/CHEST/Lever Seated Dip Exercise Men.json"
+ },
+ "Close-Grip_Barbell_Bench_Press": {
+  "women": "Women/Barbell/CHEST/Barbell Close Grip Bench Press Exercise Women.json",
+  "men": "Men/Barbell/CHEST/Barbell Close Grip Bench Press (front view) Exercise Men.json"
+ },
+ "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench": {
+  "women": null,
+  "men": "Men/Barbell/ARMS/Barbell Bench Palms Up Wrist Curl Exercise Men.json"
+ },
+ "Palms-Down_Wrist_Curl_Over_A_Bench": {
+  "women": null,
+  "men": "Men/Dumbbell/ARMS/Dumbbell Bench Palms Down Wrist Curl Exercise Men.json"
+ },
+ "Reverse_Barbell_Curl": {
+  "women": "Women/Cable Machine/ARMS/Cable Reverse Grip Bicep Curl Exercise Women.json",
+  "men": "Men/Barbell/ARMS/Barbell Reverse Grip Bicep Curl Exercise Men.json"
+ },
+ "Barbell_Squat": {
+  "women": "Women/Barbell/LEGS/Barbell Back Squat Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Back Squat Exercise Men.json"
+ },
+ "Barbell_Full_Squat": {
+  "women": "Women/Barbell/LEGS/Barbell Squat (side view) Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Squat (side view) Exercise Men.json"
+ },
+ "Front_Squat_Clean_Grip": {
+  "women": "Women/Barbell/LEGS/Barbell Front Squat Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Front Squat Exercise Men.json"
+ },
+ "Smith_Machine_Squat": {
+  "women": "Women/Machines/LEGS/Smith Squat Exercise Women.json",
+  "men": "Men/Machines/LEGS/Smith Bench Squat Exercise Men.json"
+ },
+ "Goblet_Squat": {
+  "women": "Women/Cable Machine/LEGS/Cable Goblet Squat Exercise Women.json",
+  "men": "Men/Cable Machine/LEGS/Cable Goblet Squat Exercise Men.json"
+ },
+ "Hack_Squat": {
+  "women": "Women/Machines/LEGS/Sled Hack Squat Exercise Women.json",
+  "men": "Men/Machines/LEGS/Sled Hack Squat Exercise Men.json"
+ },
+ "Plie_Dumbbell_Squat": {
+  "women": "Women/Dumbbell/LEGS/Dumbbell Sumo Squat Exercise Women.json",
+  "men": "Men/Dumbbell/LEGS/Dumbbell Sumo Squat Exercise Men.json"
+ },
+ "Leg_Press": {
+  "women": "Women/Machines/LEGS/Sled Leg Press Exercise Women.json",
+  "men": "Men/Machines/LEGS/Sled Leg Press Exercise Men.json"
+ },
+ "Leg_Extensions": {
+  "women": "Women/Machines/LEGS/Lever Leg Extension Exercise Women.json",
+  "men": "Men/Machines/LEGS/Lever Leg Extension Exercise Men.json"
+ },
+ "Dumbbell_Lunges": {
+  "women": "Women/Dumbbell/LEGS/Dumbbell Forward Lunges Alternating Exercise Women.json",
+  "men": "Men/Dumbbell/LEGS/Dumbbell Forward Lunges Alternating Exercise Men.json"
+ },
+ "Barbell_Walking_Lunge": {
+  "women": "Women/Barbell/LEGS/Barbell Forward Lunges Alternating Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Forward Lunges Alternating Exercise Men.json"
+ },
+ "Split_Squat_with_Dumbbells": {
+  "women": "Women/Dumbbell/LEGS/Dumbbell Split Squat Exercise Women.json",
+  "men": "Men/Dumbbell/LEGS/Dumbbell Split Squat Exercise Men.json"
+ },
+ "Dumbbell_Step_Ups": {
+  "women": "Women/Dumbbell/LEGS/Dumbbell Step Up Exercise Women.json",
+  "men": "Men/Dumbbell/LEGS/Dumbbell Step Up Exercise Men.json"
+ },
+ "Thigh_Adductor": {
+  "women": "Women/Machines/LEGS/Seated Lever Hip Adduction Exercise Women.json",
+  "men": "Men/Machines/LEGS/Lever Seated Hip Adduction Exercise Men.json"
+ },
+ "ek_0130": {
+  "women": "Women/Dumbbell/LEGS/Dumbbell Squat Exercise Women.json",
+  "men": "Men/Dumbbell/LEGS/Dumbbell Squat Exercise Men.json"
+ },
+ "ek_0129": {
+  "women": "Women/Dumbbell/LEGS/Dumbbell Left Leg Reverse Lunge Exercise Women.json",
+  "men": "Men/Dumbbell/LEGS/Dumbbell Left Leg Reverse Lunge Exercise Men.json"
+ },
+ "ek_0131": {
+  "women": "Women/Barbell/LEGS/Barbell Side Lunge Exercise Women.json",
+  "men": "Men/Bodyweight/LEGS/Side Lunge Exercise Men.json"
+ },
+ "Lying_Leg_Curls": {
+  "women": "Women/Machines/LEGS/Lever Lying Leg Curl Exercise Women.json",
+  "men": "Men/Machines/LEGS/Lever Lying Leg Curl Exercise Men.json"
+ },
+ "Seated_Leg_Curl": {
+  "women": "Women/Machines/LEGS/Lever Seated Leg Curl Exercise Women.json",
+  "men": "Men/Machines/LEGS/Lever Seated Leg Curl Exercise Men.json"
+ },
+ "Standing_Leg_Curl": {
+  "women": "Women/Cable Machine/LEGS/Cable Standing Leg Curl Exercise Women.json",
+  "men": "Men/Cable Machine/LEGS/Cable Standing Leg Curl Exercise Men.json"
+ },
+ "Romanian_Deadlift": {
+  "women": "Women/Barbell/LEGS/Barbell Romanian Deadlift Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Romanian Deadlift Exercise Men.json"
+ },
+ "Stiff-Legged_Barbell_Deadlift": {
+  "women": "Women/Barbell/LEGS/Barbell Stiff Leg Deadlift Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Stiff Leg Deadlift Exercise Men.json"
+ },
+ "Stiff-Legged_Dumbbell_Deadlift": {
+  "women": "Women/Dumbbell/LEGS/Dumbbell Stiff Leg Deadlift Exercise Women.json",
+  "men": "Men/Dumbbell/LEGS/Dumbbell Stiff Leg Deadlift Exercise Men.json"
+ },
+ "Good_Morning": {
+  "women": "Women/Barbell/LEGS/Barbell Good Morning Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Good Morning Exercise Men.json"
+ },
+ "Sumo_Deadlift": {
+  "women": "Women/Barbell/LEGS/Barbell Sumo Deadlift Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Sumo Deadlift Exercise Men.json"
+ },
+ "Barbell_Hip_Thrust": {
+  "women": "Women/Barbell/LEGS/Barbell Hip Thrust Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Hip Thrust Exercise Men.json"
+ },
+ "Barbell_Glute_Bridge": {
+  "women": "Women/Barbell/LEGS/Barbell Glute Bridge Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Glute Bridge Exercise Men.json"
+ },
+ "Single_Leg_Glute_Bridge": {
+  "women": "Women/Bodyweight/LEGS/Single Leg Glute Bridge Exercise Women.json",
+  "men": "Men/Bodyweight/LEGS/Single Leg Glute Bridge Exercise Men.json"
+ },
+ "Glute_Kickback": {
+  "women": "Women/Bodyweight/LEGS/Donkey Kickback Exercise Women.json",
+  "men": "Men/Bodyweight/LEGS/Donkey Kick Exercise Men.json"
+ },
+ "One-Legged_Cable_Kickback": {
+  "women": "Women/Cable Machine/LEGS/Cable Standing Glute Kickback Exercise Women.json",
+  "men": "Men/Cable Machine/LEGS/Cable Glute Kickback Exercise Men.json"
+ },
+ "Thigh_Abductor": {
+  "women": "Women/Machines/LEGS/Seated Lever Hip Abduction Exercise Women.json",
+  "men": "Men/Machines/LEGS/Lever Seated Hip Abduction Exercise Men.json"
+ },
+ "Pull_Through": {
+  "women": "Women/Cable Machine/LEGS/Cable Pull Through Exercise Women.json",
+  "men": "Men/Cable Machine/LEGS/Cable Pull Through Exercise Men.json"
+ },
+ "ek_0109": {
+  "women": "Women/Bodyweight/LEGS/Glute Bridge Exercise Women.json",
+  "men": "Men/Bodyweight/LEGS/Glute Bridge Exercise Men.json"
+ },
+ "Standing_Calf_Raises": {
+  "women": "Women/Machines/LEGS/Lever Standing Calf Raise Exercise Women.json",
+  "men": "Men/Machines/LEGS/Lever Standing Calf Raise Exercise Men.json"
+ },
+ "Seated_Calf_Raise": {
+  "women": "Women/Barbell/LEGS/Barbell Seated Calf Raise Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Seated Calf Raise Exercise Men.json"
+ },
+ "Calf_Press_On_The_Leg_Press_Machine": {
+  "women": "Women/Machines/LEGS/Sled Leg Press Calf Raise Exercise Women.json",
+  "men": "Men/Machines/LEGS/Sled Leg Press Calf Raise Exercise Men.json"
+ },
+ "Smith_Machine_Calf_Raise": {
+  "women": "Women/Machines/LEGS/Smith Standing Deficit Calf Raise Exercise Women.json",
+  "men": "Men/Machines/LEGS/Smith Standing Calf Raise Exercise Men.json"
+ },
+ "Standing_Dumbbell_Calf_Raise": {
+  "women": "Women/Dumbbell/LEGS/Dumbbell Standing Calf Raise Exercise Women.json",
+  "men": "Men/Dumbbell/LEGS/Dumbbell Calf Raise Exercise Men.json"
+ },
+ "ek_0281": {
+  "women": "Women/Barbell/LEGS/Barbell Standing Calf Raise Exercise Women.json",
+  "men": "Men/Barbell/LEGS/Barbell Standing Calf Raise Exercise Men.json"
+ },
+ "Crunches": {
+  "women": "Women/Bodyweight/ABS/Crunch Exercise Women.json",
+  "men": "Men/Bodyweight/ABS/Crunch Exercise Men.json"
+ },
+ "Reverse_Crunch": {
+  "women": "Women/Bodyweight/ABS/Reverse Crunch Exercise Women.json",
+  "men": "Men/Bodyweight/ABS/Reverse Crunch Exercise Men.json"
+ },
+ "Sit-Up": {
+  "women": "Women/Bodyweight/ABS/Sit Up Exercise Women.json",
+  "men": "Men/Bodyweight/ABS/Sit Up Exercise Men.json"
+ },
+ "Oblique_Crunches_-_On_The_Floor": {
+  "women": null,
+  "men": null
+ },
+ "Cable_Crunch": {
+  "women": "Women/Cable Machine/ABS/Cable Standing Crunch Exercise Women.json",
+  "men": "Men/Cable Machine/ABS/Cable Standing Crunch Exercise Men.json"
+ },
+ "Ab_Crunch_Machine": {
+  "women": "Women/Machines/ABS/Lever Crunch Exercise Women.json",
+  "men": "Men/Machines/ABS/Lever Crunch Exercise Men.json"
+ },
+ "Plank": {
+  "women": "Women/Bodyweight/LEGS/Low Plank Leg Raise Exercise Women.json",
+  "men": "Men/Bodyweight/LEGS/Low Plank Leg Raise Exercise Men.json"
+ },
+ "Side_Bridge": {
+  "women": "Women/Bodyweight/ABS/Side Bridge Exercise Women.json",
+  "men": "Men/Bodyweight/ABS/Side Bridges Exercise Men.json"
+ },
+ "Hanging_Leg_Raise": {
+  "women": "Women/Bodyweight/ABS/Hanging Leg Raise Exercise Women.json",
+  "men": "Men/Bodyweight/ABS/Hanging Leg Raise Exercise Men.json"
+ },
+ "Flat_Bench_Lying_Leg_Raise": {
+  "women": "Women/Bodyweight/ABS/Lying Leg Raise Exercise Women.json",
+  "men": "Men/Band/LEGS/Resistance Band Lying Leg Raise Exercise Men.json"
+ },
+ "Russian_Twist": {
+  "women": null,
+  "men": null
+ },
+ "Barbell_Ab_Rollout": {
+  "women": "Women/Barbell/ABS/Barbell Ab Rollout Exercise Women.json",
+  "men": "Men/Barbell/ABS/Barbell AB Rollout Exercise Men.json"
+ },
+ "ek_0294": {
+  "women": "Women/Dumbbell/ABS/Dumbbell Side Bend Exercise Women.json",
+  "men": "Men/Dumbbell/ABS/Dumbbell Side Bend Exercise Men.json"
+ },
+ "ek_0292": {
+  "women": "Women/Bodyweight/ABS/Decline Crunch Exercise Women.json",
+  "men": "Men/Bodyweight/ABS/Decline Crunch Exercise Men.json"
+ },
+ "Running_Treadmill": {
+  "women": "Women/Machines/CARDIO/Running on Treadmill Exercise Women.json",
+  "men": "Men/Machines/CARDIO/Treadmill Running Exercise Men.json"
+ },
+ "Walking_Treadmill": {
+  "women": "Women/Machines/CARDIO/Walking on Treadmill Exercise Women.json",
+  "men": "Men/Machines/CARDIO/Treadmill Walking Exercise Men.json"
+ },
+ "Bicycling_Stationary": {
+  "women": "Women/Machines/CARDIO/Stationary Bike Run Exercise Women.json",
+  "men": "Men/Machines/CARDIO/Stationary Bike Exercise Men.json"
+ },
+ "Elliptical_Trainer": {
+  "women": "Women/Machines/CARDIO/Elliptical Machine Exercise Women.json",
+  "men": "Men/Machines/CARDIO/Elliptical Machine Exercise Men.json"
+ },
+ "Rowing_Stationary": {
+  "women": "Women/Machines/CARDIO/Rowing Exercise Women.json",
+  "men": "Men/Machines/CARDIO/Rowing Machine Exercise Men.json"
+ },
+ "Stairmaster": {
+  "women": null,
+  "men": null
+ },
+ "Rope_Jumping": {
+  "women": "Women/Bodyweight/CARDIO/Jump Rope Exercise Women.json",
+  "men": "Men/Bodyweight/CARDIO/Jump Rope Exercise Men.json"
+ }
+}

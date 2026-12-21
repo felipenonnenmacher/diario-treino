@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 <style>
 /* Layout: one phone-width column, sticky header, fixed bottom tab bar; routines colored like Olympic bumper plates */
 :root{
@@ -130,6 +131,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;margi
 .libitem .pic.v{background-color:#555;background-repeat:no-repeat}
 .vbadge{position:absolute;right:6px;bottom:6px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:10px;display:grid;place-items:center}
 .media.vmedia video{width:100%;max-height:60vh;aspect-ratio:4/5;object-fit:contain;background:#3a3a3a;display:block}
+.vfetoggle{margin:10px 10px 0}.vfetoggle button{cursor:pointer}.vfetoggle button:disabled{opacity:.45;cursor:default}.vfestage{width:100%;aspect-ratio:4/5;max-height:60vh;background:#fff;display:flex;align-items:center;justify-content:center}.vfestage svg{width:100%!important;height:100%!important;display:block}
 .thumb.lib{width:64px;height:48px;background-color:#fff;background-repeat:no-repeat;background-size:auto 100%;background-position:-4px center}
 .libanim{width:100%;aspect-ratio:320/213;background-color:#fff;background-repeat:no-repeat;background-size:200% 100%;background-position:0 0}
 @media (prefers-reduced-motion:no-preference){.libanim{animation:flip 2.2s infinite}@keyframes flip{0%,49.9%{background-position:0 0}50%,100%{background-position:100% 0}}}
@@ -423,6 +425,26 @@ function exHistory(exId){
 
 /* ---------- media ---------- */
 S.auth="loading";S.authTab="entrar";S.media={};S.mediaLoading={};S.pendingCount=0;S.aiCfg=null;S.aiAnalysis=null;S.aiRun=null;
+S.vfeGender=LS.get("treino-vfe-genero")==="men"?"men":"women";
+let VFE_MAP=null;const vfeCache=new Map();let vfeInsts=[];
+fetch("anims-vfe/mapa.json").then(r=>r.ok?r.json():null).then(m=>{VFE_MAP=m;if(m){document.querySelectorAll("[data-vfemount]").forEach(c=>{c.innerHTML=libAnimInner(c.dataset.vfemount)});mountVFE()}}).catch(()=>{});
+function vfeRel(id,g){const m=VFE_MAP&&VFE_MAP[id];return m?(m[g]||null):null}
+function mountVFE(scope){
+  vfeInsts=vfeInsts.filter(it=>{if(!it.container.isConnected){try{it.inst.destroy()}catch(e){}return false}return true});
+  if(!VFE_MAP||typeof window.lottie==="undefined")return;
+  (scope||document).querySelectorAll(".vfestage[data-vfe-rel]:not([data-mounted])").forEach(async box=>{
+    box.dataset.mounted="1";
+    const rel=box.dataset.vfeRel;
+    try{
+      if(!vfeCache.has(rel))vfeCache.set(rel,fetch("anims-vfe/"+rel.split("/").map(encodeURIComponent).join("/")).then(r=>{if(!r.ok)throw new Error("http");return r.json()}));
+      const data=await vfeCache.get(rel);
+      if(!box.isConnected)return;
+      const inst=lottie.loadAnimation({container:box,renderer:"svg",loop:true,autoplay:true,animationData:data});
+      vfeInsts.push({container:box,inst});
+    }catch(e){box.innerHTML='<div class="mediaempty">Animação indisponível no momento.</div>'}
+  });
+}
+if(typeof MutationObserver!=="undefined")new MutationObserver(()=>mountVFE()).observe(document.body,{childList:true,subtree:true});
 const PIX="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const blob=id=>{if(S.media[id])return S.media[id];loadMedia(id);return PIX};
 function thumb(ex,letter){
@@ -438,7 +460,16 @@ const hasVid=id=>{const L=libById(id);return!!(L&&L.v!=null)};
 const vidSrc=id=>"vid/"+encodeURIComponent(id)+".mp4";
 function posterStyle(id){const v=libById(id).v,c=v%VCOLS,r=Math.floor(v/VCOLS);return`background-image:url('vid/miniaturas.jpg');background-size:${VCOLS*100}% ${VROWS*100}%;background-position:${VCOLS>1?c/(VCOLS-1)*100:0}% ${VROWS>1?r/(VROWS-1)*100:0}%`}
 function libThumb(id){if(hasVid(id))return`<div class="thumb vthumb" style="${posterStyle(id)}" role="img" aria-label="Animação do exercício"></div>`;return`<div class="thumb lib" style="background-image:url('${libImg(id)}')" role="img" aria-label="Foto do exercício"></div>`}
-function libAnim(id){if(hasVid(id))return`<div class="media vmedia"><video src="${vidSrc(id)}" autoplay loop muted playsinline preload="auto" aria-label="Animação do movimento"></video></div>`;return`<div class="media"><div class="libanim" style="background-image:url('${libImg(id)}')" role="img" aria-label="Movimento: posição inicial e final"></div><div class="libcap">Início e fim do movimento</div></div>`}
+function libAnimInner(id){
+  const g=S.vfeGender==="men"?"men":"women";
+  const ent=VFE_MAP&&VFE_MAP[id];
+  const rel=ent?(ent[g]||null):null;
+  const toggle=ent&&(ent.women||ent.men)?`<div class="seg vfetoggle" role="group" aria-label="Personagem da animação"><button data-act="vfeGender" data-g="women" class="${g==="women"?"on":""}" ${ent.women?"":"disabled"}>Feminino</button><button data-act="vfeGender" data-g="men" class="${g==="men"?"on":""}" ${ent.men?"":"disabled"}>Masculino</button></div>`:"";
+  if(rel)return toggle+`<div class="vfestage" data-vfe-rel="${esc(rel)}" role="img" aria-label="Animação do movimento"></div>`;
+  if(hasVid(id))return toggle+`<div class="media vmedia" style="border:0;border-radius:0"><video src="${vidSrc(id)}" autoplay loop muted playsinline preload="auto" aria-label="Animação do movimento"></video></div>`;
+  return toggle+`<div class="libanim" style="background-image:url('${libImg(id)}')" role="img" aria-label="Movimento: posição inicial e final"></div><div class="libcap">Início e fim do movimento</div>`;
+}
+function libAnim(id){return`<div class="media" data-vfemount="${esc(id)}">${libAnimInner(id)}</div>`}
 function mediaBig(id,type,libId){
   if(!id&&libId&&libById(libId))return libAnim(libId);
   if(!id)return`<div class="media"><div class="mediaempty">Sem foto ou vídeo do movimento.</div></div>`;
@@ -450,7 +481,7 @@ document.addEventListener("error",e=>{const t=e.target;if((t.tagName==="IMG"||t.
 let toastT;
 function toast(msg){const r=$("#toastroot");r.innerHTML=`<div class="toast" role="status">${esc(msg)}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>r.innerHTML="",Math.min(9000,3200+Math.max(0,String(msg).length-60)*45))}
 let sheetCtx=null;
-function openSheet(html,ctx){sheetCtx=ctx||{};$("#sheetroot").innerHTML=`<div class="backdrop" data-act="closeSheetBg"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>`}
+function openSheet(html,ctx){sheetCtx=ctx||{};$("#sheetroot").innerHTML=`<div class="backdrop" data-act="closeSheetBg"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>`;mountVFE()}
 function closeSheet(){const c=sheetCtx;sheetCtx=null;$("#sheetroot").innerHTML="";if(c&&c.onClose)c.onClose()}
 function armed(btn){ if(btn.classList.contains("armed"))return true; btn.classList.add("armed"); const t=btn.textContent; btn.textContent="Toque de novo para confirmar"; setTimeout(()=>{if(btn.isConnected){btn.classList.remove("armed");btn.textContent=t}},3500); return false; }
 
@@ -488,6 +519,7 @@ function render(){
   $("#view").innerHTML=html+v();
   document.body.classList.toggle("is-live",!!(S.live&&S.tab==="hoje"));
   renderRest();
+  mountVFE();
 }
 
 /* ---------- HOJE ---------- */
@@ -883,6 +915,8 @@ document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.
 /* ---------- events ---------- */
 const A={
   tab(b){S.tab=b.dataset.k;LS.set("treino-tab",S.tab);render();window.scrollTo(0,0)},
+  vfeGender(b){S.vfeGender=b.dataset.g==="men"?"men":"women";LS.set("treino-vfe-genero",S.vfeGender);const c=b.closest("[data-vfemount]");if(c){c.innerHTML=libAnimInner(c.dataset.vfemount);mountVFE(c)}else render()},
+  localEnter(){enterLocal()},
   start(b){if(S.live&&S.live.routineId!==b.dataset.id){S.tab="hoje";render();toast("Finalize ou descarte o treino em andamento primeiro.");return}if(S.live){S.tab="hoje";render();return}startWorkout(b.dataset.id)},
   toggleEx(b){const e=S.live.entries[+b.dataset.i];e.done=!e.done;saveLive();render()},
   liveEdit(b){liveEditSheet(+b.dataset.i)},
@@ -938,7 +972,7 @@ const A={
   setUser(b){const id=b.dataset.id,st=b.dataset.s;b.disabled=true;withTimeout(FS.updateDoc(FS.doc(fsdb,"users",id),{status:st,[st==="aprovado"?"aprovadoEm":"bloqueadoEm"]:Date.now()})).then(()=>toast(st==="aprovado"?"Acesso aprovado":"Acesso bloqueado"))},
   aiConfig(){aiConfigSheet()},
   aiConfigSave(b){aiConfigSave(b)},
-  logout(){closeSheet();$("#toastroot").innerHTML="";S.live=null;S.rest=null;saveLive();S.authTab="entrar";S.authMsg="";AU.pass="";AU.nome="";if(auth)FA.signOut(auth);},
+  logout(){if(LOCAL_MODE){closeSheet();$("#toastroot").innerHTML="";S.live=null;S.rest=null;saveLive();exitLocal();return}closeSheet();$("#toastroot").innerHTML="";S.live=null;S.rest=null;saveLive();S.authTab="entrar";S.authMsg="";AU.pass="";AU.nome="";if(auth)FA.signOut(auth);},
   reload(){location.reload()},
   authTab(b){S.authTab=b.dataset.t;S.authMsg="";render()},
   async authReset(){const email=AU.email.trim();if(!email){S.authMsg="Digite seu e-mail no campo acima e toque de novo em Esqueci minha senha.";S.authOk=false;render();return}
@@ -987,6 +1021,91 @@ function makeDb(){
     doc(p){return wrapDoc(FS.doc(fsdb,...base(),...p.split("/")))}
   };
 }
+/* ---------- modo local (sem senha, dados neste aparelho) ---------- */
+let LOCAL_MODE=false;
+let LOCALDB=null;
+function localStore(){
+  if(!LOCALDB)LOCALDB=LS.get("treino-local-v1")||{r:{},s:{},m:{},media:{},ai:null};
+  return LOCALDB;
+}
+function saveLocal(){if(LOCALDB)LS.set("treino-local-v1",LOCALDB)}
+const localListeners=new Set();
+function localBucket(parts){
+  const d=localStore();
+  if(parts[0]==="routines")return d.r;
+  if(parts[0]==="sessions")return d.s;
+  if(parts[0]==="measures")return d.m;
+  if(parts[0]==="media")return d.media;
+  return null;
+}
+function localSnap(parts,orderField,dir,limit,docId){
+  if(docId!==undefined){
+    if(parts[0]==="ai"){const v=localStore().ai;return{exists:()=>!!v,data:()=>v?{...v}:undefined,id:docId}}
+    const b=localBucket(parts),v=b?b[docId]:null;
+    return{exists:()=>!!v,data:()=>v?{...v}:undefined,id:docId};
+  }
+  const b=localBucket(parts)||{};
+  let rows=Object.entries(b).map(([id,data])=>({id,...data}));
+  if(orderField)rows.sort((a,b2)=>{
+    const x=a[orderField],y=b2[orderField];
+    let c=x<y?-1:x>y?1:0;
+    if(c===0)c=a.id<b2.id?-1:1;
+    return dir==="desc"?-c:c;
+  });
+  if(limit)rows=rows.slice(0,limit);
+  return{docs:rows.map(r=>{const{id,...rest}=r;return{id,data:()=>({...rest})}})};
+}
+function localNotify(){
+  saveLocal();
+  localListeners.forEach(L=>{try{L.cb(localSnap(L.parts,L.order,L.dir,L.limit,L.docId))}catch(e){}});
+}
+function makeLocalDb(){
+  function colWrap(parts,order,dir,limit){
+    return{
+      orderBy:(f,d)=>colWrap(parts,f,d||"asc",limit),
+      limit:n=>colWrap(parts,order,dir,n),
+      onSnapshot:(n,e)=>{const L={parts,order,dir,limit,docId:undefined,cb:n};localListeners.add(L);try{n(localSnap(parts,order,dir,limit,undefined))}catch(err){if(e)e(err)}return()=>localListeners.delete(L)},
+      get:async()=>localSnap(parts,order,dir,limit,undefined),
+      doc:id=>docWrap(parts,id||uid())
+    };
+  }
+  function docWrap(parts,id){
+    return{
+      id,
+      set:async data=>{if(parts[0]==="ai")localStore().ai={...data};else{const b=localBucket(parts);if(b)b[id]={...data}}localNotify()},
+      update:async data=>{if(parts[0]==="ai")localStore().ai={...(localStore().ai||{}),...data};else{const b=localBucket(parts);if(b&&b[id])b[id]={...b[id],...data}}localNotify()},
+      delete:async()=>{if(parts[0]==="ai")localStore().ai=null;else{const b=localBucket(parts);if(b)delete b[id]}localNotify()},
+      get:async()=>localSnap(parts,null,null,null,id),
+      onSnapshot:(n,e)=>{const L={parts,order:null,dir:null,limit:null,docId:id,cb:n};localListeners.add(L);try{n(localSnap(parts,null,null,null,id))}catch(err){if(e)e(err)}return()=>localListeners.delete(L)}
+    };
+  }
+  return{
+    collection:p=>colWrap(p.split("/"),null,null,null),
+    doc:p=>{const parts=p.split("/");return docWrap(parts,parts[parts.length-1])}
+  };
+}
+const localAssets={
+  async upload(file){
+    if(!file.type.startsWith("image/"))throw{code:"unsupported_type"};
+    const data=await compressImage(file);if(data.length>950000)throw{code:"too_large"};
+    const id=uid();localStore().media[id]={data,at:Date.now()};saveLocal();
+    S.media[id]=data;return{id,url:data};
+  },
+  async delete(id){try{delete localStore().media[id];saveLocal()}catch(e){}delete S.media[id]}
+};
+function enterLocal(silent){
+  stopData();if(profUnsub){profUnsub();profUnsub=null}
+  LOCAL_MODE=true;UID="local";ME={nome:"Modo local",email:"",status:"aprovado"};IS_ADMIN=true;
+  LS.set("treino-modo-local","1");
+  S.auth="ok";S.authMsg="";S.authBusy=false;
+  startData();
+  if(!silent)toast("Modo local: sem senha. Dados salvos só neste aparelho (não sincronizam).");
+}
+function exitLocal(){
+  LOCAL_MODE=false;LS.set("treino-modo-local",null);stopData();
+  UID=null;ME=null;IS_ADMIN=false;S.auth="signedout";S.authMsg="";S.authOk=false;render();
+}
+
 async function compressImage(file,max=900,q=0.72){
   const url=URL.createObjectURL(file);
   try{
@@ -1007,6 +1126,7 @@ const assetsImpl={
   async delete(id){try{await FS.deleteDoc(FS.doc(fsdb,"users",UID,"media",id))}catch(e){}delete S.media[id]}
 };
 async function loadMedia(id){
+  if(LOCAL_MODE){if(!id||S.media[id])return;const mm=localStore().media[id];if(mm){S.media[id]=mm.data;schedule()}return}
   if(!id||S.mediaLoading[id]||!fsdb||!UID)return;S.mediaLoading[id]=1;
   try{const s=await FS.getDoc(FS.doc(fsdb,"users",UID,"media",id));if(s.exists()){S.media[id]=s.data().data;schedule()}}catch(e){S.mediaLoading[id]=0}
 }
@@ -1014,7 +1134,7 @@ async function loadMedia(id){
 function withTimeout(p,ms=2500){p.catch(e=>{console.warn(e);toast("Não foi possível salvar no servidor. Confira a internet.")});return Promise.race([p,new Promise(r=>setTimeout(()=>r("queued"),ms))])}
 
 function startFirebase(){
-  if(!FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey||/COLE|SUA_/i.test(FIREBASE_CONFIG.apiKey)){S.auth="noconfig";render();return}
+  if(!FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey||/COLE|SUA_/i.test(FIREBASE_CONFIG.apiKey)){if(LS.get("treino-modo-local")==="1"){enterLocal(true);return}S.auth="noconfig";render();return}
   fbApp=FAPP.initializeApp(FIREBASE_CONFIG);
   auth=FA.getAuth(fbApp);
   try{FA.useDeviceLanguage(auth)}catch(e){}
@@ -1024,8 +1144,8 @@ function startFirebase(){
 }
 async function onUser(user){
   stopData();if(profUnsub){profUnsub();profUnsub=null}
-  if(!user){UID=null;ME=null;IS_ADMIN=false;S.auth="signedout";render();return}
-  UID=user.uid;
+  if(!user){if(LS.get("treino-modo-local")==="1"){enterLocal(true);return}UID=null;ME=null;IS_ADMIN=false;S.auth="signedout";render();return}
+  LOCAL_MODE=false;LS.set("treino-modo-local",null);UID=user.uid;
   const email=(user.email||"").toLowerCase();
   if(email===ADMIN&&!user.emailVerified){S.auth="verify";render();return}
   IS_ADMIN=email===ADMIN&&user.emailVerified;
@@ -1042,7 +1162,7 @@ async function onUser(user){
   },e=>{console.warn(e);S.auth="error";S.authErr="Sem permissão para ler seu cadastro.";render()});
 }
 function startData(){
-  db=makeDb();assets=assetsImpl;S.mode="loading";S.tab="hoje";LS.set("treino-tab","hoje");
+  db=LOCAL_MODE?makeLocalDb():makeDb();assets=LOCAL_MODE?localAssets:assetsImpl;S.mode="loading";S.tab="hoje";LS.set("treino-tab","hoje");
   let got=0;const ready=()=>{if(++got>=3&&S.mode==="loading")S.mode="on"};
   const onErr=e=>{console.warn(e);toast("Conexão com seus dados interrompida. Recarregue a página.")};
   const docs=s=>s.docs.map(d=>({id:d.id,...d.data()}));
@@ -1051,8 +1171,8 @@ function startData(){
   dataUnsubs.push(db.collection("sessions").orderBy("date","desc").limit(1000).onSnapshot(s=>{S.sessions=docs(s).sort((a,b)=>a.date===b.date?(b.startedAt||"").localeCompare(a.startedAt||""):(a.date<b.date?1:-1));if(fs){fs=false;ready()}schedule()},onErr));
   dataUnsubs.push(db.collection("measures").orderBy("date","desc").limit(1000).onSnapshot(s=>{S.measures=docs(s);if(fm){fm=false;ready()}schedule()},onErr));
   dataUnsubs.push(db.doc("ai/analise").onSnapshot(s=>{if(!S.aiRun){S.aiAnalysis=s.exists()?s.data():null;schedule()}},()=>{}));
-  dataUnsubs.push(FS.onSnapshot(FS.doc(fsdb,"config","gemini"),s=>{S.aiCfg=s.exists()?s.data():null;schedule()},()=>{S.aiCfg=null}));
-  if(IS_ADMIN)dataUnsubs.push(FS.onSnapshot(FS.query(FS.collection(fsdb,"users"),FS.where("status","==","pendente")),s=>{S.pendingCount=s.size;renderAcct()},()=>{}));
+  if(LOCAL_MODE){S.aiCfg=LS.get("treino-aicfg-local")||null}else dataUnsubs.push(FS.onSnapshot(FS.doc(fsdb,"config","gemini"),s=>{S.aiCfg=s.exists()?s.data():null;schedule()},()=>{S.aiCfg=null}));
+  if(IS_ADMIN&&!LOCAL_MODE)dataUnsubs.push(FS.onSnapshot(FS.query(FS.collection(fsdb,"users"),FS.where("status","==","pendente")),s=>{S.pendingCount=s.size;renderAcct()},()=>{}));
   if(S.live)wake();
   render();
 }
@@ -1074,7 +1194,7 @@ function viewAuth(){
   const msg=S.authMsg?`<p class="authmsg ${S.authOk?"ok":""}" role="alert">${esc(S.authMsg)}</p>`:"";
   switch(S.auth){
     case"loading":return authShell(`<h1>Diário de Treino</h1><p class="muted">Carregando…</p>`);
-    case"noconfig":return authShell(`<h1>Falta configurar</h1><p class="muted">Cole a configuração do seu projeto Firebase no arquivo <b>config.js</b> e publique o site de novo.</p>`);
+    case"noconfig":return authShell(`<h1>Falta configurar</h1><p class="muted">Cole a configuração do seu projeto Firebase no arquivo <b>config.js</b> e publique o site de novo.</p><button class="btn primary block" data-act="localEnter">Entrar sem senha (neste aparelho)</button>`);
     case"verify":return authShell(`<h1>Confirme seu e-mail</h1><p class="muted">Você é o administrador. Enviamos um link de confirmação para <b>${esc(auth.currentUser&&auth.currentUser.email)}</b>. Abra o e-mail (veja também o spam), toque no link e volte aqui.</p>${msg}
       <button class="btn primary big block" data-act="authVerified">Já confirmei</button><button class="btn block" data-act="authResend">Reenviar e-mail</button><button class="btn ghost block" data-act="logout">Sair</button>`);
     case"pending":return authShell(`<h1>Cadastro enviado</h1><p class="muted">Olá${ME&&ME.nome?", "+esc(ME.nome.split(" ")[0]):""}! Seu acesso está <b>aguardando aprovação</b> do administrador. Esta tela abre o app sozinha assim que ele aprovar.</p><button class="btn ghost block" data-act="logout">Sair</button>`);
@@ -1091,7 +1211,7 @@ function viewAuth(){
       ${msg}
       <button class="btn primary big block" type="submit" ${S.authBusy?"disabled":""}>${S.authBusy?"Aguarde…":c?"Criar conta":"Entrar"}</button>
     </form>
-    ${c?"":`<button class="btn ghost block" data-act="authReset">Esqueci minha senha</button>`}`);
+    ${c?"":`<button class="btn ghost block" data-act="authReset">Esqueci minha senha</button>`}<button class="btn block" data-act="localEnter">Entrar sem senha (neste aparelho)</button><p class="muted" style="margin:0;font-size:13px">Modo local: sem conta e sem nuvem. Os dados ficam só neste aparelho e não sincronizam com outros aparelhos.</p>`);
 }
 async function doAuth(){
   const c=S.authTab==="criar";S.authMsg="";S.authOk=false;
@@ -1115,9 +1235,9 @@ async function doAuth(){
 function initials(){const n=(ME&&ME.nome)||(auth&&auth.currentUser&&auth.currentUser.email)||"?";return n.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()}
 function renderAcct(){const b=$("#acctbtn");if(!b)return;b.hidden=S.auth!=="ok";b.innerHTML=`<span>${esc(initials())}</span>${IS_ADMIN&&S.pendingCount?`<em>${S.pendingCount}</em>`:""}`}
 function accountSheet(){
-  const u=auth.currentUser;
+  const u=auth&&auth.currentUser;
   openSheet(`<h2>Minha conta</h2>
-    <div class="card stack" style="gap:2px"><b>${esc((ME&&ME.nome)||"Sem nome")}</b><span class="muted">${esc(u&&u.email)}</span>${IS_ADMIN?'<span class="pill ok" style="align-self:flex-start;margin-top:6px">Administrador</span>':""}</div>
+    <div class="card stack" style="gap:2px"><b>${esc((ME&&ME.nome)||"Sem nome")}</b><span class="muted">${esc((u&&u.email)||(LOCAL_MODE?"neste aparelho (sem conta)":""))}</span>${IS_ADMIN?'<span class="pill ok" style="align-self:flex-start;margin-top:6px">Administrador</span>':""}</div>
     ${IS_ADMIN?`<button class="btn block" data-act="usersSheet">Usuários${S.pendingCount?` <span class="pill warn">${S.pendingCount} aguardando</span>`:""}</button>
       <button class="btn block" data-act="aiConfig">Configurar IA (Gemini)</button>`:""}
     <div class="card stack"><b>Limpar dados de teste</b><span class="muted" style="font-size:13px">Apaga só os seus dados. Toque duas vezes para confirmar. Não dá para desfazer.</span>
@@ -1127,7 +1247,7 @@ function accountSheet(){
     <button class="btn danger block" data-act="logout">Sair da conta</button>
     <button class="btn ghost block" data-act="closeSheet">Fechar</button>`);
 }
-function usersSheet(){
+function usersSheet(){if(LOCAL_MODE){toast("Modo local: não há usuários online.");return}
   openSheet(`<h2>Usuários</h2><p class="muted" style="margin:0">Aprove quem pode usar o app. Cada pessoa vê apenas os próprios treinos.</p><div id="ulist" class="stack"><p class="muted">Carregando…</p></div><button class="btn ghost block" data-act="closeSheet">Fechar</button>`,
     {kind:"users",onClose(){if(usersUnsub){usersUnsub();usersUnsub=null}}});
   usersUnsub=FS.onSnapshot(FS.collection(fsdb,"users"),s=>{
@@ -1160,7 +1280,7 @@ async function aiConfigSave(btn){
     geminiGood=null;
     await gemini("Responda apenas com a palavra OK.",{cfg:{key,model}});
     const used=geminiGood||model;
-    await withTimeout(FS.setDoc(FS.doc(fsdb,"config","gemini"),{key,model:used,atualizadoEm:Date.now()}));
+    if(LOCAL_MODE){const cfg={key,model:used,atualizadoEm:Date.now()};LS.set("treino-aicfg-local",cfg);S.aiCfg=cfg}else await withTimeout(FS.setDoc(FS.doc(fsdb,"config","gemini"),{key,model:used,atualizadoEm:Date.now()}));
     toast(used!==model?`IA configurada (usando ${used})`:"IA configurada");closeSheet();
   }catch(e){m.hidden=false;m.className="authmsg";m.textContent=aiErrMsg(e.code,e);btn.disabled=false;btn.textContent="Testar e salvar"}
 }

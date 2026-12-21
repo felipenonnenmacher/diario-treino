@@ -1,0 +1,48 @@
+ANIMAÇÕES VFE (modelo A) — Diário de Treino
+============================================
+
+O que é esta pasta
+- Men/ e Women/: biblioteca completa baixada do CDN oficial do Vector
+  Fitness Exercises (vectorfitexercises.workers.dev), via manifest.json
+  público da biblioteca deles. 1.631 arquivos Lottie JSON (901 masculino
+  + 730 feminino, aprox.), ~93 MB.
+- mapa.json: liga cada exercício da biblioteca do app (139) ao arquivo
+  VFE feminino e masculino correspondente. O app usa esse arquivo para
+  mostrar a animação do personagem escolhido (Feminino/Masculino, guardado
+  no aparelho). Sem correspondência, o app mantém o comportamento antigo
+  (vídeo mp4 ou desenho de início/fim).
+
+Cobertura do mapa (139 exercícios do app)
+- 125 com versão feminina E masculina
+- 6 só com versão masculina (VFE não tem feminina):
+  Chin-Up, Straight-Arm_Pulldown, ek_0107 (terra c/ halteres),
+  Concentration_Curls, Palms-Up_Barbell_Wrist_Curl_Over_A_Bench,
+  Palms-Down_Wrist_Curl_Over_A_Bench
+- 8 sem versão no VFE (mantém desenho/vídeo atual):
+  Arnold_Dumbbell_Press, ek_0031, ek_0038, EZ-Bar_Curl,
+  EZ-Bar_Skullcrusher, Oblique_Crunches_-_On_The_Floor,
+  Russian_Twist, Stairmaster
+
+Ajustes de nome (mesmo exercício, nome diferente no VFE)
+- Incline_Dumbbell_Flyes (F): VFE só tem "Dumbbell Bench Fly" (banco reto)
+- Goblet_Squat: VFE só tem versão na polia (Cable Goblet Squat)
+- Plank: VFE não tem prancha simples; usado "Low Plank Leg Raise"
+- Side_Bridge: "Side Bridge" (sem abdução) existe no VFE
+- Hyperextensions: "Lever Back Extension"
+- Machine_Shoulder_Military_Press (M): VFE não tem lever masculino;
+  usado "Cable Seated Shoulders Press"
+- Butterfly -> "Lever Pec Deck"; V-Bar_Pulldown -> "Cable Close Grip Pulldown"
+- ek_*: mapeados manualmente pelo nome em português
+
+LICENÇA — LEIA ANTES DE PUBLICAR
+Os JSONs aqui são os PREVIEWS públicos da biblioteca do VFE, servidos
+para avaliação no site deles. A página de amostras deles avisa:
+"For testing and internal evaluation only. Commercial use requires a
+VFE license." Uso comercial/publicado exige licença VFE (avulsa
+~US$ 1.60/animação ou biblioteca masculina/feminina/completa).
+Não publicar esta pasta no GitHub Pages sem regularizar a licença.
+Os vídeos mp4 antigos da pasta vid/ NÃO foram alterados.
+
+Arquivos de pré-visualização que NÃO devem ser publicados:
+preview-19.html, preview-gifs.html e a pasta exemplos-prontos-vfe/
+(duplicata de 22 previews, gerada para comparação em 20/12/2026).
