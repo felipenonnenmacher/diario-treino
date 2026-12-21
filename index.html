@@ -680,7 +680,7 @@ const CAL_SKILLS=[
 const _calEx=(libId,sets,reps,rest,note)=>{const L=libById(libId);return{id:uid(),name:L?L.n:libId,libId,group:L?L.g:"",sets:String(sets),reps:String(reps),load:"",rest:String(rest||60),note:note||""}};
 let calSeeded=false;
 function seedCalistenia(){
-  if(calSeeded||!db)return;calSeeded=true;
+  if(calSeeded||!db||LS.get("treino-cal-seed-v1"))return;calSeeded=true;LS.set("treino-cal-seed-v1","1");
   const seeds=[
     {id:"cal-casa-corpo-todo",name:"Casa · Corpo todo",color:"red",days:[],tipo:"calistenia",exemplo:true,order:9001,exercises:[
       _calEx("Bodyweight_Squat",3,"12-15",60),_calEx("Pushups",3,"8-15",60),_calEx("Inverted_Row",3,"8-12",60),_calEx("Alternating_Lunge",2,"10/cada",60),_calEx("Plank",3,"40s",45),_calEx("ek_0109",3,"15",45)]},
