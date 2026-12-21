@@ -705,9 +705,10 @@ function viewCalistenia(){
 }
 function viewFichas(){
   if(S.mode==="loading")return`<div class="empty">Carregando fichas…</div>`;
-  if(!S.routines.length)return aiBanner()+`<div class="empty"><b>Nenhuma ficha ainda</b><span>Crie o Treino A, B, C… e marque os dias da semana de cada um.</span><button class="btn primary" data-act="newRoutine">Nova ficha</button></div>`;
-  return`${aiBanner()}<h2 class="sec">Fichas da semana <small>${S.routines.length} treinos</small></h2>
-  ${S.routines.map(r=>`<section class="rcard" style="--plate:${plateVar(r.color)}">
+  const list=S.routines.filter(r=>r.tipo!=="calistenia");
+  if(!list.length)return aiBanner()+`<div class="empty"><b>Nenhuma ficha ainda</b><span>Crie o Treino A, B, C… e marque os dias da semana de cada um.</span><button class="btn primary" data-act="newRoutine">Nova ficha</button></div>`;
+  return`${aiBanner()}<h2 class="sec">Fichas da semana <small>${list.length} treinos</small></h2>
+  ${list.map(r=>`<section class="rcard" style="--plate:${plateVar(r.color)}">
     <div class="rhead"><span class="plate"></span><div class="grow"><h3>${esc(r.name)}</h3>${r.exemplo?'<span class="chip ex">Exemplo · edite com a sua ficha</span>':""}</div>
       <div class="days">${DIAS.map((d,i)=>`<span class="${(r.days||[]).includes(i)?"on":""}">${d}</span>`).join("")}</div></div>
     ${(r.exercises||[]).map((e,j)=>`<button class="exrow" data-act="editEx" data-r="${r.id}" data-x="${e.id}">${thumb(e)}<span class="grow"><span class="t">${esc(e.name)}</span><br><span class="s num">${esc(e.sets||"–")} × ${esc(e.reps||"–")}${e.load!=null&&e.load!==""?` · ${fmt(num(e.load))} kg`:""}${e.group?` · ${esc(e.group)}`:""}</span></span><span class="muted">›</span></button>`).join("")||`<div class="exrow muted">Sem exercícios ainda.</div>`}
