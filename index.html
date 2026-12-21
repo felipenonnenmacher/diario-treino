@@ -710,7 +710,7 @@ function viewCalistenia(){
   const lib=LIB.filter(x=>CAL_IDS.includes(x.id));
   return`<h2 class="sec">Calistenia <small>peso corporal</small></h2>
   <p class="muted" style="margin:0">Treinos só com o peso do corpo. Monte suas fichas, siga as progressões para evoluir cada movimento e toque num exercício para ver a animação.</p>
-  <h2 class="sec">Meus treinos <small>${list.length}</small></h2>
+  ${aiBannerCal()}<h2 class="sec">Meus treinos <small>${list.length}</small></h2>
   ${list.length?list.map(calRoutineCard).join(""):`<div class="empty"><b>Nenhum treino de calistenia ainda</b><span>Crie o primeiro: empurrar, puxar, pernas e core.</span></div>`}
   <button class="btn primary block" data-act="newRoutineCal">+ Novo treino de calistenia</button>
   <h2 class="sec">Progressões <small>do fácil ao avançado</small></h2>
@@ -1040,6 +1040,7 @@ const A={
     if(auth.currentUser&&auth.currentUser.emailVerified){S.authMsg="";onUser(auth.currentUser)}else{S.authMsg="Ainda não aparece confirmado. Abra o link do e-mail e tente de novo.";S.authOk=false;render()}},
   async authResend(){try{await FA.sendEmailVerification(auth.currentUser);S.authMsg="E-mail reenviado.";S.authOk=true}catch(e){S.authMsg=authErr(e.code);S.authOk=false}render()},
   aiRoutine(){if(!aiReady()){toast(aiErrMsg("no_key"));if(IS_ADMIN)aiConfigSheet();return}aiSheet()},
+  aiRoutineCal(){if(!aiReady()){toast(aiErrMsg("no_key"));if(IS_ADMIN)aiConfigSheet();return}aiSheetCal()},
   aiPick(b){const f=b.dataset.f;let v=b.dataset.v;const o=$("#ai-obs");if(o)S.aiForm.obs=o.value;if(f==="dias"){v=+v;S.aiForm.dsel=[]}S.aiForm[f]=v;aiSheetSet(aiFormHtml(),true)},
   aiDay(b){const d=+b.dataset.d,F=S.aiForm;const o=$("#ai-obs");if(o)F.obs=o.value;const i=F.dsel.indexOf(d);i>=0?F.dsel.splice(i,1):F.dsel.push(d);if(F.dsel.length)F.dias=F.dsel.length;aiSheetSet(aiFormHtml(),true)},
   aiGenerate(){aiGenerate()},
@@ -1415,22 +1416,56 @@ const aiReady=()=>!!(S.aiCfg&&S.aiCfg.key);
 /* ---------- IA: criar rotina ---------- */
 S.aiForm=LS.get("treino-aiform")||{obj:"Hipertrofia",nivel:"Iniciante",dias:3,dsel:[],tempo:"60 min",obs:""};
 function aiBanner(){return`<button class="aibanner" data-act="aiRoutine"><span class="aibadge">${SPARK} IA</span><span class="grow"><b>Criar rotina com IA</b><br><span class="muted">O Gemini monta suas fichas com os exercícios da biblioteca.</span></span><span class="muted">›</span></button>`}
+function aiBannerCal(){return`<button class="aibanner" data-act="aiRoutineCal"><span class="aibadge">${SPARK} IA</span><span class="grow"><b>Criar treino de calistenia com IA</b><br><span class="muted">Só peso corporal, em casa ou na praia, sem aparelhos.</span></span><span class="muted">›</span></button>`}
+function aiSheetCal(){openSheet(aiFormHtml(true),{kind:"aiCal",step:"form",result:null,ctl:null,onClose(){this.ctl&&this.ctl.abort()}})}
+function aiCalRoutinePrompt(){
+  const F=S.aiForm;const m=S.measures[0];
+  const dias=F.dsel.length?`${F.dsel.length} (dias fixos: ${F.dsel.slice().sort().map(d=>DIASL[d]).join(", ")})`:`${F.dias} (escolha os melhores dias da semana, com descanso entre treinos dos mesmos músculos)`;
+  const atuais=S.routines.filter(r=>r.tipo==="calistenia");
+  const atuaisTxt=atuais.length?atuais.map(r=>`- ${r.name}: ${(r.exercises||[]).map(e=>e.name).join(", ")}`).join("\n"):"nenhum";
+  const libCal=LIB.filter(x=>CAL_IDS.includes(x.id));
+  return`Você é um treinador de calistenia experiente. Monte uma rotina semanal de calistenia SÓ com exercícios de peso corporal, sem nenhum aparelho, adequada para treinar em casa ou na praia.
+
+PERFIL DO ALUNO
+- Objetivo: ${F.obj}
+- Nível: ${F.nivel}
+- Treinos por semana: ${dias}
+- Tempo por treino: cerca de ${F.tempo}
+${m&&m.peso?`- Peso atual: ${m.peso} kg\n`:""}- Observações do aluno: ${F.obs.trim()||"nenhuma"}
+- Treinos de calistenia que ele usa hoje (apenas contexto): ${atuaisTxt}
+
+REGRAS
+- Use SOMENTE exercícios da BIBLIOTECA CALISTENIA abaixo, informando o id exato. Nada de halteres, barras com carga, máquinas ou elásticos.
+- Divida em treinos (ex.: "Calistenia A · Empurrar", "Calistenia B · Puxar e core") adequados ao nível e à frequência, começando pelos compostos e usando progressões mais fáceis para iniciantes.
+- De 4 a 8 exercícios por treino, conforme o tempo. Inclua um aquecimento simples quando fizer sentido (polichinelo, joelho alto).
+- "series" é número; "reps" é texto (ex.: "8 a 12", "30s", "máx -2"); "descanso" em segundos (curto: 30 a 90).
+- "dias" usa números: 0=domingo, 1=segunda, 2=terça, 3=quarta, 4=quinta, 5=sexta, 6=sábado. Cada dia aparece em no máximo um treino e o total de dias é igual ao número de treinos por semana.
+- Respeite as observações (lesões, preferências, foco).
+- Nome dos treinos no formato "Calistenia A · Empurrar".
+
+Responda apenas com JSON neste formato:
+{"resumo":"2 ou 3 frases explicando a divisão escolhida","fichas":[{"nome":"Calistenia A · Empurrar","dias":[1,4],"exercicios":[{"id":"Pushups","series":4,"reps":"8 a 12","descanso":60,"obs":"dica curta opcional"}]}],"dicas":["até 4 dicas curtas"]}
+
+BIBLIOTECA CALISTENIA (id | grupo | nome)
+${libCal.map(x=>`${x.id} | ${x.g} | ${x.n}`).join("\n")}`;
+}
 function chipRow(f,opts){const v=S.aiForm[f];return`<div class="chipsel">${opts.map(o=>`<button type="button" data-act="aiPick" data-f="${f}" data-v="${esc(o)}" class="${String(v)===String(o)?"on":""}">${esc(o)}</button>`).join("")}</div>`}
 function aiSheetSet(html,keep){const sh=$(".sheet");if(sh){const y=sh.scrollTop;sh.innerHTML=`<div class="grab"></div>${html}`;sh.scrollTop=keep?y:0}}
-function aiFormHtml(){
-  const F=S.aiForm;
-  return`<h2>Criar rotina com IA</h2><p class="muted" style="margin:0">Responda e o Gemini monta as fichas da semana usando os exercícios da biblioteca, já com desenho.</p>
-    <div class="field"><label>Objetivo</label>${chipRow("obj",["Hipertrofia","Emagrecimento","Força","Condicionamento","Saúde geral"])}</div>
+function aiFormHtml(calFlag){
+  const F=S.aiForm;const cal=calFlag!==undefined?calFlag:(sheetCtx&&sheetCtx.kind==="aiCal");
+  return`<h2>${cal?"Criar treino de calistenia com IA":"Criar rotina com IA"}</h2><p class="muted" style="margin:0">${cal?"Responda e o Gemini monta treinos só de peso corporal (casa ou praia, sem aparelhos), já com animação.":"Responda e o Gemini monta as fichas da semana usando os exercícios da biblioteca, já com desenho."}</p>
+    <div class="field"><label>Objetivo</label>${chipRow("obj",cal?["Hipertrofia","Força","Resistência","Habilidade","Emagrecimento"]:["Hipertrofia","Emagrecimento","Força","Condicionamento","Saúde geral"])}</div>
     <div class="field"><label>Nível</label>${chipRow("nivel",["Iniciante","Intermediário","Avançado"])}</div>
     <div class="field"><label>Treinos por semana</label>${chipRow("dias",[2,3,4,5,6])}</div>
     <div class="field"><label>Dias preferidos (opcional)</label><div class="daypick">${DIAS.map((d,i)=>`<button type="button" data-act="aiDay" data-d="${i}" class="${F.dsel.includes(i)?"on":""}" aria-pressed="${F.dsel.includes(i)}" aria-label="${DIASL[i]}">${d}</button>`).join("")}</div><span class="muted" style="font-size:12px">Se não marcar, a IA escolhe os dias.</span></div>
     <div class="field"><label>Tempo por treino</label>${chipRow("tempo",["30 min","45 min","60 min","90 min"])}</div>
-    <div class="field"><label for="ai-obs">Observações</label><textarea id="ai-obs" placeholder="Ex.: dor no ombro direito, quero focar em glúteos, não gosto de agachamento livre…">${esc(F.obs)}</textarea></div>
+    <div class="field"><label for="ai-obs">Observações</label><textarea id="ai-obs" placeholder="${cal?"Ex.: dor no punho, quero focar em barra, treino só na sala…":"Ex.: dor no ombro direito, quero focar em glúteos, não gosto de agachamento livre…"}">${esc(F.obs)}</textarea></div>
     <button class="btn primary big block" data-act="aiGenerate">${SPARK} Gerar rotina</button>
     <button class="btn ghost block" data-act="closeSheet">Cancelar</button>`;
 }
 function aiSheet(){openSheet(aiFormHtml(),{kind:"ai",step:"form",result:null,ctl:null,onClose(){this.ctl&&this.ctl.abort()}})}
 function aiRoutinePrompt(){
+  if(sheetCtx&&sheetCtx.kind==="aiCal")return aiCalRoutinePrompt();
   const F=S.aiForm;const m=S.measures[0];
   const dias=F.dsel.length?`${F.dsel.length} (dias fixos: ${F.dsel.slice().sort().map(d=>DIASL[d]).join(", ")})`:`${F.dias} (escolha os melhores dias da semana, com descanso entre treinos dos mesmos músculos)`;
   const atuais=S.routines.length?S.routines.map(r=>`- ${r.name}: ${(r.exercises||[]).map(e=>e.name).join(", ")}`).join("\n"):"nenhuma";
@@ -1466,14 +1501,14 @@ function normalizeAi(res){
     const allow=S.aiForm.dsel.length?S.aiForm.dsel:null;const dias=[...new Set((Array.isArray(f.dias)?f.dias:[]).map(Number).filter(d=>Number.isInteger(d)&&d>=0&&d<=6&&!used.has(d)&&(!allow||allow.includes(d))))];dias.forEach(d=>used.add(d));
     const exercicios=(Array.isArray(f.exercicios)?f.exercicios:[]).map(e=>{const L=libById(String(e.id||""));if(!L)return null;
       const series=Math.min(10,Math.max(1,parseInt(e.series)||3));const rest=Math.min(300,Math.max(0,parseInt(e.descanso)||60));
-      return{lib:L,series,reps:String(e.reps||"10").slice(0,20),rest,obs:String(e.obs||"").slice(0,140)}}).filter(Boolean);
+      return{lib:L,series,reps:String(e.reps||"10").slice(0,20),rest,obs:String(e.obs||"").slice(0,140)}}).filter(Boolean).filter(e=>!(sheetCtx&&sheetCtx.kind==="aiCal")||CAL_IDS.includes(e.lib.id));
     return{nome:String(f.nome||"Treino").slice(0,60),dias:dias.sort(),exercicios};
   }).filter(f=>f.exercicios.length);
   if(!fichas.length)throw{code:"invalid_json"};
   return{resumo:String(res.resumo||""),fichas,dicas:(Array.isArray(res.dicas)?res.dicas:[]).map(String).slice(0,5)};
 }
 async function aiGenerate(){
-  const c=sheetCtx;if(!c||c.kind!=="ai")return;
+  const c=sheetCtx;if(!c||(c.kind!=="ai"&&c.kind!=="aiCal"))return;
   const o=$("#ai-obs");if(o)S.aiForm.obs=o.value;LS.set("treino-aiform",S.aiForm);
   c.ctl=new AbortController();c.step="loading";
   aiSheetSet(`<h2>Criar rotina com IA</h2><div class="ailoading"><span class="spin" aria-hidden="true"></span><p>O Gemini está montando sua rotina…<br><span class="muted">Pode levar até um minuto.</span></p></div><button class="btn block" data-act="aiCancel">Cancelar</button>`);
@@ -1494,8 +1529,8 @@ function aiPreview(){
       ${f.exercicios.map(e=>`<div class="exrow">${libThumb(e.lib.id)}<span class="grow"><span class="t">${esc(e.lib.n)}</span><br><span class="s num">${e.series}x ${esc(e.reps)} · descanso ${e.rest}s</span>${e.obs?`<br><span class="s">${esc(e.obs)}</span>`:""}</span></div>`).join("")}
     </section>`).join("")}
     ${r.dicas.length?`<div class="card"><b>Dicas</b><ul class="aitips">${r.dicas.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>`:""}
-    <button class="btn primary big block" data-act="aiSave" data-mode="add">Salvar como novas fichas</button>
-    ${S.routines.length?`<button class="btn danger block" data-act="aiSave" data-mode="replace">Substituir minhas fichas atuais</button>`:""}
+    <button class="btn primary big block" data-act="aiSave" data-mode="add">${sheetCtx&&sheetCtx.kind==="aiCal"?"Salvar treinos de calistenia":"Salvar como novas fichas"}</button>
+    ${S.routines.length&&!(sheetCtx&&sheetCtx.kind==="aiCal")?`<button class="btn danger block" data-act="aiSave" data-mode="replace">Substituir minhas fichas atuais</button>`:""}
     <div class="row"><button class="btn grow" data-act="aiGenerate">Gerar outra versão</button><button class="btn grow" data-act="aiBack">Ajustar respostas</button></div>
     <p class="ainote">Rotina gerada por IA. Ajuste as cargas na primeira semana e procure um profissional se tiver lesões.</p>`);
 }
@@ -1512,11 +1547,11 @@ async function aiSave(btn){
     if(replace)for(const old of S.routines)await db.collection("routines").doc(old.id).delete();
     const base=replace?0:S.routines.reduce((m,x)=>Math.max(m,x.order||0),0);
     for(let i=0;i<r.fichas.length;i++){const f=r.fichas[i];
-      await db.collection("routines").doc(uid()).set({name:f.nome,order:base+i+1,days:f.dias,color:PLATES[i%PLATES.length].k,exemplo:false,ia:true,
+      await db.collection("routines").doc(uid()).set({name:f.nome,order:base+i+1,days:f.dias,color:PLATES[i%PLATES.length].k,exemplo:false,ia:true,tipo:(sheetCtx&&sheetCtx.kind==="aiCal"?"calistenia":""),
         exercises:f.exercicios.map(e=>({id:uid(),name:e.lib.n,group:e.lib.g,sets:String(e.series),reps:e.reps,load:lastLoadForLib(e.lib.id),rest:e.rest,note:e.obs,mediaId:null,mediaType:null,libId:e.lib.id}))});
     }
   },replace?"Fichas substituídas":"Fichas criadas");
-  if(ok){closeSheet();S.tab="fichas";LS.set("treino-tab","fichas");render();window.scrollTo(0,0)}else btn.disabled=false;
+  if(ok){const destTab=(sheetCtx&&sheetCtx.kind==="aiCal")?"calist":"fichas";closeSheet();S.tab=destTab;LS.set("treino-tab",destTab);render();window.scrollTo(0,0)}else btn.disabled=false;
 }
 
 /* ---------- IA: análise da evolução ---------- */
